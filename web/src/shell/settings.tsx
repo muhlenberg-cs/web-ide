@@ -28,7 +28,7 @@ export const Settings = () => {
     requestPermission,
     loadFs,
   } = useContext(BaseContext);
-  const { settings, monaco } = useContext(AppContext);
+  const { settings, monaco, guide } = useContext(AppContext);
 
   const [storageMode, setStorageMode] = useState<"browser" | "pc">(
     localFsRoot ? "pc" : "browser",
@@ -256,11 +256,7 @@ export const Settings = () => {
                     href="#"
                     onClick={(e) => {
                       e.preventDefault();
-                      window.open(
-                        import.meta.env.BASE_URL + "user_guide/file_system.pdf",
-                        "_blank",
-                        "width=1000,height=800",
-                      );
+                      guide.open("files");
                     }}
                     style={{ fontSize: "0.9rem" }}
                   >

@@ -11,6 +11,7 @@ import { AppContext, useAppContext } from "./App.context";
 import { applyToDocument } from "./appearance/apply";
 import "./appearance/appearance.scss";
 import { ErrorBoundary, RenderError } from "./ErrorBoundary";
+import { Guide } from "./guide/Guide";
 import { registerLanguages, setBracketPairs } from "./languages/loader";
 import { messages } from "./locales";
 import { PageContextProvider } from "./Page.context";
@@ -69,6 +70,7 @@ function App() {
           {initialized ? (
             <PageContextProvider>
               <Settings />
+              <Guide />
               <FilePicker />
               <Router basename={import.meta.env.BASE_URL}>
                 <Header />

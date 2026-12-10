@@ -11,6 +11,7 @@ import { resolveTheme, writeBootCache } from "./appearance/apply";
 import { readAppearance, writeAppearance } from "./appearance/store";
 import { THEME_BY_ID } from "./appearance/themes";
 import { type Appearance, DEFAULT_APPEARANCE } from "./appearance/types";
+import type { GuideTopic } from "./guide/topics";
 import { useFilePicker } from "./shell/file_select";
 import { useTracking } from "./tracking";
 
@@ -70,6 +71,26 @@ function useSystemDark(): boolean {
   return dark;
 }
 
+/** The guide dialog (Muhlenberg fork): open on a page, switch pages, close. */
+function useGuide() {
+  const [isOpen, setOpen] = useState(false);
+  const [topic, setTopic] = useState<GuideTopic>("chip");
+  return {
+    isOpen,
+    topic,
+    open(page: GuideTopic) {
+      setTopic(page);
+      setOpen(true);
+    },
+    show(page: GuideTopic) {
+      setTopic(page);
+    },
+    close() {
+      setOpen(false);
+    },
+  };
+}
+
 export function useAppContext(_fs: FileSystem = new FileSystem()) {
   const [theme, setTheme] = useState<Theme>(readStoredTheme);
   const [appearance, setAppearanceState] = useState<Appearance>(readAppearance);
@@ -98,6 +119,7 @@ export function useAppContext(_fs: FileSystem = new FileSystem()) {
   return {
     monaco: useMonaco(),
     settings: useDialog(),
+    guide: useGuide(),
     filePicker: useFilePicker(),
     tracking: useTracking(),
     theme,
@@ -138,6 +160,19 @@ export const AppContext = createContext<ReturnType<typeof useAppContext>>({
       return undefined;
     },
     isOpen: false,
+  },
+  guide: {
+    isOpen: false,
+    topic: "chip",
+    open() {
+      return undefined;
+    },
+    show() {
+      return undefined;
+    },
+    close() {
+      return undefined;
+    },
   },
   tracking: {
     canTrack: false,
