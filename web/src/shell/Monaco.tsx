@@ -4,8 +4,26 @@ import { Action } from "@nand2tetris/simulator/types";
 import * as monacoT from "monaco-editor";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AppContext } from "../App.context";
+import {
+  defineMonacoTheme,
+  fontFor,
+  monacoThemeName,
+} from "../appearance/apply";
+import { attachRainbowIndent } from "../appearance/rainbow";
+import "./monacoSetup";
 import { Decoration, HighlightType } from "./editor";
-import { defineCsiThemes } from "./monacoSetup";
+
+function setBracketColors(
+  ed: monacoT.editor.IStandaloneCodeEditor,
+  enabled: boolean,
+) {
+  ed.getModel()?.updateOptions({
+    bracketColorizationOptions: {
+      enabled,
+      independentColorPoolPerBracketType: false,
+    },
+  });
+}
 
 const isRangeVisible = (
   editor: monacoT.editor.IStandaloneCodeEditor | undefined,
@@ -95,7 +113,9 @@ export const Monaco = ({
   alwaysRecenter?: boolean;
   lineNumberTransform?: (n: number) => string;
 }) => {
-  const { theme } = useContext(AppContext);
+  const { resolvedTheme, appearance } = useContext(AppContext);
+  const appearanceRef = useRef(appearance);
+  appearanceRef.current = appearance;
   const monaco = useRef<typeof monacoT | undefined>(undefined);
   const [height, setHeight] = useState(0);
   const [editorReady, setEditorReady] = useState(false);
@@ -107,13 +127,10 @@ export const Monaco = ({
   const highlight = useRef<Span | number | undefined>(undefined);
   const customDecorations = useRef<Decoration[]>([]);
 
-  const codeTheme = useCallback(() => {
-    const isDark =
-      theme === "system"
-        ? window.matchMedia("(prefers-color-scheme: dark)").matches
-        : theme === "dark";
-    return isDark ? MONACO_DARK_THEME : MONACO_LIGHT_THEME;
-  }, [theme]);
+  const codeTheme = useCallback(
+    () => monacoThemeName(resolvedTheme, appearance.accent),
+    [resolvedTheme, appearance.accent],
+  );
 
   const doDecorations = useCallback(() => {
     let newHighlight: Span | undefined;
@@ -178,11 +195,8 @@ export const Monaco = ({
       monaco.current = mon;
       editor.current = ed;
       editor.current?.updateOptions({
-        fontFamily: `"SF Mono", ui-monospace, "JetBrains Mono", source-code-pro, Menlo, Monaco,
-      Consolas, "Roboto Mono", "Ubuntu Monospace", "Noto Mono", "Oxygen Mono",
-      "Liberation Mono", monospace, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol", "Noto Color Emoji"`,
-        fontSize: 14,
+        fontFamily: fontFor(appearanceRef.current).family,
+        fontSize: appearanceRef.current.fontSize,
         minimap: {
           enabled: false,
         },
@@ -224,8 +238,62 @@ export const Monaco = ({
   // Set themes
   useEffect(() => {
     if (editor.current === undefined) return;
+    if (monaco.current) {
+      defineMonacoTheme(monaco.current, resolvedTheme, appearance.accent);
+    }
     editor.current.updateOptions({ theme: codeTheme() });
-  }, [editor, codeTheme]);
+  }, [editor, codeTheme, editorReady]);
+
+  // Code font, size, ligatures and rainbow brackets from Settings.
+  useEffect(() => {
+    const ed = editor.current;
+    if (ed === undefined) return;
+    const font = fontFor(appearance);
+    ed.updateOptions({
+      fontFamily: font.family,
+      fontSize: appearance.fontSize,
+      fontLigatures: appearance.ligatures && font.ligatures,
+      bracketPairColorization: { enabled: appearance.rainbowBrackets },
+      matchBrackets: appearance.rainbowBrackets ? "always" : "never",
+    });
+    setBracketColors(ed, appearance.rainbowBrackets);
+    // Re-measure once the face has loaded, or the cursor drifts.
+    const first = font.family.split(",")[0].trim();
+    let cancelled = false;
+    document.fonts
+      ?.load(`${appearance.fontSize}px ${first}`)
+      .then(() => {
+        if (cancelled) return;
+        monaco.current?.editor.remeasureFonts();
+        calculateHeight();
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    editorReady,
+    appearance.font,
+    appearance.fontSize,
+    appearance.ligatures,
+    appearance.rainbowBrackets,
+  ]);
+
+  // Bracket colouring is also a per-model option; keep it in step on swaps.
+  useEffect(() => {
+    const ed = editor.current;
+    if (!ed) return;
+    const sub = ed.onDidChangeModel(() =>
+      setBracketColors(ed, appearanceRef.current.rainbowBrackets),
+    );
+    return () => sub.dispose();
+  }, [editorReady]);
+
+  // Rainbow indentation bands.
+  useEffect(() => {
+    if (!editorReady || !editor.current || !appearance.rainbowIndent) return;
+    return attachRainbowIndent(editor.current);
+  }, [editorReady, appearance.rainbowIndent]);
 
   // Prevent editing disabled editors
   useEffect(() => {
@@ -269,9 +337,15 @@ export const Monaco = ({
 
   return (
     <MonacoEditor
-      options={{ readOnly: disabled }}
+      options={{
+        readOnly: disabled,
+        bracketPairColorization: { enabled: appearance.rainbowBrackets },
+        matchBrackets: appearance.rainbowBrackets ? "always" : "never",
+      }}
       theme={codeTheme()}
-      beforeMount={defineCsiThemes}
+      beforeMount={(mon) => {
+        defineMonacoTheme(mon, resolvedTheme, appearance.accent);
+      }}
       value={value}
       language={language}
       path={path}

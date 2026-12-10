@@ -48,6 +48,9 @@ export default defineConfig({
           "assets/{ts,css,html,json}.worker-*.js",
           // Screenshots are runtime cached instead.
           "user_guide/*.png",
+          // Optional code font files are runtime cached when a student picks one;
+          // fonts/fonts.css itself stays precached so it updates with the build.
+          "fonts/*/*",
         ],
         // The Monaco chunk is about 3.7 MB.
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

@@ -1,0 +1,11 @@
+// Rainbow indentation bands (see rainbow.ts). Colours come from the theme's
+// --rainbow-0..5, set by apply.ts.
+@for $i from 0 through 5 {
+  .monaco-editor .ri-#{$i} {
+    background-color: color-mix(
+      in srgb,
+      var(--rainbow-#{$i}) var(--rainbow-alpha, 20%),
+      transparent
+    );
+  }
+}

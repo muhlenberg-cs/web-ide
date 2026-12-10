@@ -1,0 +1,213 @@
+// Appearance section of the Settings dialog. Same quiet language as the rest
+// of the theme: hairlines, panel grounds, the accent only for the choice.
+
+.settings-dialog {
+  .appearance-note {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--ink-2);
+    font-size: 0.85rem;
+  }
+
+  // Visually hidden radios; the card / chip is the control.
+  .theme-card input,
+  .accent-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+    gap: 0.5rem;
+  }
+
+  .theme-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.45rem 0.5rem 0.4rem;
+    border: 1px solid var(--hair);
+    border-radius: var(--border-radius);
+    background: var(--panel);
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--ink);
+
+    &:hover {
+      border-color: var(--ink-3);
+    }
+
+    &[data-selected="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    &:has(input:focus-visible) {
+      outline: var(--outline-width) solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .theme-swatch {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    height: 1.6rem;
+    padding: 0 0.45rem;
+    border: 1px solid;
+    border-radius: 2px;
+
+    i {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+    }
+  }
+
+  .theme-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .variant-select {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.6rem 0 0;
+
+    span {
+      color: var(--ink-2);
+      font-size: 0.88rem;
+    }
+
+    select {
+      width: auto;
+      margin: 0;
+      padding-top: 0.3rem;
+      padding-bottom: 0.3rem;
+    }
+  }
+
+  .accent-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .accent-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.25rem 0.6rem 0.25rem 0.4rem;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--panel);
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--ink);
+
+    i {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    }
+
+    &:hover {
+      border-color: var(--ink-3);
+    }
+
+    &[data-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    &:has(input:focus-visible) {
+      outline: var(--outline-width) solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .font-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+
+    select {
+      flex: 1;
+      margin: 0;
+    }
+  }
+
+  .size-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+
+    select {
+      width: 4.5rem;
+      margin: 0;
+      padding-top: 0.3rem;
+      padding-bottom: 0.3rem;
+    }
+  }
+
+  dd > label + label {
+    margin-top: 0.4rem;
+  }
+
+  .appearance-preview {
+    margin: 0 0 0.6rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid;
+    border-radius: var(--border-radius);
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  .appearance-reset {
+    --color: var(--ink-2);
+    --border-color: var(--hair);
+    width: auto;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  // Phones: stack each label above its controls so nothing runs off-screen.
+  @media (max-width: 600px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+
+      dt,
+      dd {
+        grid-column: 1;
+        min-width: 0;
+      }
+    }
+
+    .theme-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .font-row {
+      flex-wrap: wrap;
+    }
+  }
+}

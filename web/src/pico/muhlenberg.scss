@@ -392,12 +392,12 @@ input[type="reset"] {
   &[aria-pressed="true"] {
     --background-color: var(--accent-btn);
     --border-color: var(--accent-btn);
-    --color: #fff;
+    --color: var(--on-accent, #fff);
 
     &:is(:hover, :active, :focus):not(:disabled) {
       --background-color: var(--accent-btn-hover);
       --border-color: var(--accent-btn-hover);
-      --color: #fff;
+      --color: var(--on-accent, #fff);
     }
   }
 
@@ -716,4 +716,9 @@ article:has(#util_setBin) {
 // VM page: upstream hard-codes antiquewhite for the current row.
 #root tr.highlight {
   background-color: var(--accent-soft);
+}
+
+// Only the "on" knob sits on the accent fill; the "off" knob stays white.
+input[type="checkbox"][role="switch"]:checked {
+  --switch-color: var(--on-accent, #fff);
 }

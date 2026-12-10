@@ -5,6 +5,7 @@ import { useDialog } from "@nand2tetris/components/dialog";
 import { BaseContext } from "@nand2tetris/components/stores/base.context.js";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { AppContext } from "../App.context";
+import { AppearanceSettings } from "../appearance/AppearanceSettings";
 import { PageContext } from "../Page.context";
 import "../pico/button-group.scss";
 import "../pico/property.scss";
@@ -27,7 +28,7 @@ export const Settings = () => {
     requestPermission,
     loadFs,
   } = useContext(BaseContext);
-  const { settings, monaco, theme, setTheme } = useContext(AppContext);
+  const { settings, monaco } = useContext(AppContext);
 
   const [storageMode, setStorageMode] = useState<"browser" | "pc">(
     localFsRoot ? "pc" : "browser",
@@ -428,44 +429,8 @@ export const Settings = () => {
                 </label>
               </dd>
 
-              {/* Theme Section */}
-              <dt>
-                <Trans>Theme</Trans>
-              </dt>
-              <dd>
-                <fieldset role="group">
-                  <label role="button" aria-current={theme === "light"}>
-                    <input
-                      type="radio"
-                      name="theme"
-                      value="light"
-                      checked={theme === "light"}
-                      onChange={() => setTheme("light")}
-                    />
-                    <Trans>Light</Trans>
-                  </label>
-                  <label role="button" aria-current={theme === "dark"}>
-                    <input
-                      type="radio"
-                      name="theme"
-                      value="dark"
-                      checked={theme === "dark"}
-                      onChange={() => setTheme("dark")}
-                    />
-                    <Trans>Dark</Trans>
-                  </label>
-                  <label role="button" aria-current={theme === "system"}>
-                    <input
-                      type="radio"
-                      name="theme"
-                      value="system"
-                      checked={theme === "system"}
-                      onChange={() => setTheme("system")}
-                    />
-                    <Trans>System</Trans>
-                  </label>
-                </fieldset>
-              </dd>
+              {/* Appearance: mode, theme, accent, code font, rainbow */}
+              <AppearanceSettings />
 
               {/* Divider for bottom section */}
               <div

@@ -155,16 +155,18 @@ Warm, low-chroma paper and ink, with one saturated orange and muted result colou
 - **Fine Hairline** (`hair-2`, `hair-2-dark`): inner rules (table cells, pinout cells, definition rows), the hover ground for buttons, code background.
 
 ### Named Rules
-**The Live Wire Rule.** Orange means live: a high pin, the current step, the current tool, tab or setting, and focus. Each piece of live state gets one orange treatment: a line in `accent`, text in `accent-ink`, a fill in `accent-btn`, or a ground in `accent-soft`. The "CSI 240" brand mark is the single standing use, shared with the schematic viewer as the family signature. Anything else that is not live stays in ink.
+**The Live Wire Rule.** The accent means live (orange by default; a student may swap it for a pastel or another theme's own accent, and the rule holds for whatever it is): a high pin, the current step, the current tool, tab or setting, and focus. Each piece of live state gets one orange treatment: a line in `accent`, text in `accent-ink`, a fill in `accent-btn`, or a ground in `accent-soft`. The "CSI 240" brand mark is the single standing use, shared with the schematic viewer as the family signature. Anything else that is not live stays in ink.
 
 **The Paired Sheet Rule.** Every colour exists twice, as a light value on `html:root[data-theme="light"]` (and `:not([data-theme])`) and a dark value on `html:root[data-theme="dark"]`. A new colour is not done until it has both, and Pico variables are mapped in a block that names both selectors so they beat Pico's own theme blocks.
 
 **The Results Only Rule.** Red and green belong to test outcomes, diffs, validation and status. They never decorate chrome.
 
+**The Student's Sheet Rule.** Everything above is the default sheet. In Settings → Appearance a student may choose another theme family (Catppuccin, Dracula, Nord, Gruvbox, Solarized, Rosé Pine, Tokyo Night, One, Everforest and more, each from its official palette), an accent, a code font and size, ligatures, and rainbow indentation and brackets. These are personal choices, not new house styles: themes live as data in `src/appearance/themes.ts` and are applied by overriding the base variables above (`--paper` … `--good`), so every rule here (one accent for live state, results-only red and green, typed-is-mono) still holds in every theme. Derived tones and contrast floors are checked by `src/appearance/*.test.ts`.
+
 ## Typography
 
 **Chrome Font:** system sans (-apple-system, SF Pro Text, Inter, Segoe UI, Roboto)
-**Code and Value Font:** SF Mono (with ui-monospace, JetBrains Mono, Menlo, Consolas)
+**Code and Value Font:** SF Mono (with ui-monospace, JetBrains Mono, Menlo, Consolas) by default. Students may pick another self-hosted code font in Settings: JetBrains Mono, Fira Code, IBM Plex Mono, Source Code Pro, Cascadia Code, Victor Mono, Atkinson Hyperlegible Mono or Commit Mono (all OFL, under `public/fonts/`, loaded only when chosen).
 
 **Character:** the system face keeps the chrome native and quiet. The monospace marks anything a student typed or the machine computed: code, pin values, file names, the brand mark. Tabular figures are on for the whole body, so counters and tables don't jitter.
 

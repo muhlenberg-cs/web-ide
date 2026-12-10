@@ -1,6 +1,16 @@
 import { FileSystem } from "@davidsouther/jiffies/fs.ts";
 import { useDialog } from "@nand2tetris/components/dialog.js";
-import { createContext, useCallback, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { resolveTheme, writeBootCache } from "./appearance/apply";
+import { readAppearance, writeAppearance } from "./appearance/store";
+import { THEME_BY_ID } from "./appearance/themes";
+import { type Appearance, DEFAULT_APPEARANCE } from "./appearance/types";
 import { useFilePicker } from "./shell/file_select";
 import { useTracking } from "./tracking";
 
@@ -44,12 +54,46 @@ export function useMonaco() {
   };
 }
 
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+function useSystemDark(): boolean {
+  const [dark, setDark] = useState(
+    () => window.matchMedia?.(DARK_QUERY).matches ?? false,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia?.(DARK_QUERY);
+    if (!mq) return;
+    const onChange = () => setDark(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return dark;
+}
+
 export function useAppContext(_fs: FileSystem = new FileSystem()) {
   const [theme, setTheme] = useState<Theme>(readStoredTheme);
+  const [appearance, setAppearanceState] = useState<Appearance>(readAppearance);
+  const systemDark = useSystemDark();
 
   useEffect(() => {
     writeStoredTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    writeAppearance(appearance);
+    writeBootCache(appearance, theme);
+  }, [appearance, theme]);
+
+  const setAppearance = useCallback(
+    (patch: Partial<Appearance>) =>
+      setAppearanceState((prev) => ({ ...prev, ...patch })),
+    [],
+  );
+
+  const resolvedTheme = useMemo(
+    () => resolveTheme(appearance, theme, systemDark),
+    [appearance, theme, systemDark],
+  );
 
   return {
     monaco: useMonaco(),
@@ -58,6 +102,10 @@ export function useAppContext(_fs: FileSystem = new FileSystem()) {
     tracking: useTracking(),
     theme,
     setTheme,
+    appearance,
+    setAppearance,
+    resolvedTheme,
+    systemDark,
   };
 }
 
@@ -111,4 +159,10 @@ export const AppContext = createContext<ReturnType<typeof useAppContext>>({
   setTheme() {
     return undefined;
   },
+  appearance: DEFAULT_APPEARANCE,
+  setAppearance() {
+    return undefined;
+  },
+  resolvedTheme: THEME_BY_ID["csi-paper"],
+  systemDark: false,
 });

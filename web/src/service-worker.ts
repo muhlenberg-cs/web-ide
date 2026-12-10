@@ -68,6 +68,22 @@ registerRoute(
   }),
 );
 
+// Optional code fonts (public/fonts/), fetched only when a student picks one.
+// The woff2 paths are not hashed, so a replaced file is not refetched until its
+// cache entry expires: when a font changes, give it a new path (for example
+// fonts/<id>/v2/...) in fonts.css, or rename this cache.
+registerRoute(
+  ({ url }) =>
+    url.origin === ORIGIN && url.pathname.startsWith(`${BASE}fonts/`),
+  new CacheFirst({
+    cacheName: "web-ide-code-fonts",
+    plugins: [
+      new CacheableResponsePlugin({ statuses: [200] }),
+      new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 365 * 24 * 3600 }),
+    ],
+  }),
+);
+
 registerRoute(
   ({ url }) => isUserGuideImage(url, ORIGIN, BASE),
   new StaleWhileRevalidate({

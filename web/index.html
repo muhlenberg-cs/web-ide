@@ -16,6 +16,25 @@
     <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161511" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="/root.css" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script>
+      // Paint the student's theme before the app loads (see src/appearance).
+      try {
+        var r = document.documentElement;
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        var b = JSON.parse(localStorage.getItem("/appearance-boot") || "null");
+        if (b && b.light && b.dark) {
+          var m = b.mode === "system" ? (dark ? "dark" : "light") : b.mode;
+          var side = b[m] || b.light;
+          r.dataset.theme = side.d ? "dark" : "light";
+          for (var k in side.v) r.style.setProperty(k, side.v[k]);
+        } else {
+          var t = localStorage.getItem("/theme");
+          r.dataset.theme =
+            t === "light" || t === "dark" ? t : dark ? "dark" : "light";
+        }
+      } catch (e) {}
+    </script>
     <meta name="version" content="2026.46.1" />
   </head>
   <body class="flex">

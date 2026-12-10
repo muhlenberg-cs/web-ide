@@ -5,11 +5,13 @@ import {
   BaseContext,
   useBaseContext,
 } from "@nand2tetris/components/stores/base.context.js";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { AppContext, useAppContext } from "./App.context";
+import { applyToDocument } from "./appearance/apply";
+import "./appearance/appearance.scss";
 import { ErrorBoundary, RenderError } from "./ErrorBoundary";
-import { registerLanguages } from "./languages/loader";
+import { registerLanguages, setBracketPairs } from "./languages/loader";
 import { messages } from "./locales";
 import { PageContextProvider } from "./Page.context";
 import { Redirect } from "./pages/redirect";
@@ -53,13 +55,12 @@ function App() {
   }, [fs, state]);
 
   useEffect(() => {
-    (document.children[0] as HTMLHtmlElement).dataset.theme =
-      appContext.theme === "system"
-        ? window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light"
-        : appContext.theme;
-  }, [appContext.theme]);
+    setBracketPairs(appContext.appearance.rainbowBrackets);
+  }, [appContext.appearance.rainbowBrackets]);
+
+  useLayoutEffect(() => {
+    applyToDocument(appContext.resolvedTheme, appContext.appearance);
+  }, [appContext.resolvedTheme, appContext.appearance]);
 
   return (
     <I18nProvider i18n={i18n}>
