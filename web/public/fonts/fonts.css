@@ -134,3 +134,14 @@
   font-display: swap;
   src: url(./commit-mono/700-normal.woff2) format("woff2");
 }
+
+/* Material Symbols Outlined (Apache-2.0), subset to the icons the IDE uses by
+   scripts/update-icon-font.mjs; the list is in material-symbols-outlined.txt.
+   Lives at fonts/ (not fonts/<id>/) so the service worker precaches it. */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 350 400;
+  font-display: block;
+  src: url("./material-symbols-outlined.woff2") format("woff2");
+}

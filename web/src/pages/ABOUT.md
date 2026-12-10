@@ -1,4 +1,4 @@
-**This edition** is the Muhlenberg College CSI 240 copy of the official [Nand to Tetris IDE](https://nand2tetris.github.io/web-ide). The tools, simulator and tests are unchanged; only the look is new, and the Hardware Simulator can send a chip to the [CSI 240 schematic viewer](https://muhlenberg-cs.github.io/csi240/schematic/). It collects no analytics. Source: [muhlenberg-cs/web-ide](https://github.com/muhlenberg-cs/web-ide).
+**This edition** is the Muhlenberg College CSI 240 copy of the official [Nand to Tetris IDE](https://nand2tetris.github.io/web-ide). The tools, simulator and tests are unchanged; the look is new (with theme, accent and code-font choices under Settings → Appearance), and the Hardware Simulator can send a chip to the [CSI 240 schematic viewer](https://muhlenberg-cs.github.io/csi240/schematic/). It collects no analytics, and its fonts and icons are served from this site, so it loads nothing from other sites while you work. Source: [muhlenberg-cs/web-ide](https://github.com/muhlenberg-cs/web-ide).
 
 ---
 
