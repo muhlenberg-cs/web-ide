@@ -307,7 +307,7 @@ export function Tooltip() {
     zIndex: 10000,
     padding: "0.25rem 0.5rem",
     maxWidth: "300px",
-    borderRadius: "var(--border-radius)",
+    borderRadius: "var(--corner-box, var(--border-radius))",
     backgroundColor: "var(--tooltip-background-color)",
     color: "var(--tooltip-color)",
     fontSize: "0.875rem",

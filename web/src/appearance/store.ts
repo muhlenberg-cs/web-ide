@@ -4,7 +4,12 @@
 
 import { FONT_BY_ID } from "./fonts";
 import { FAMILY_BY_ID } from "./themes";
-import { type AccentId, type Appearance, DEFAULT_APPEARANCE } from "./types";
+import {
+  type AccentId,
+  type Appearance,
+  type Corners,
+  DEFAULT_APPEARANCE,
+} from "./types";
 
 export const APPEARANCE_KEY = "/appearance";
 
@@ -17,6 +22,8 @@ const ACCENTS: AccentId[] = [
   "sky",
   "lavender",
 ];
+
+export const CORNERS: Corners[] = ["square", "soft", "round", "rounder"];
 
 export function sanitizeAppearance(raw: unknown): Appearance {
   const a = { ...DEFAULT_APPEARANCE };
@@ -43,6 +50,7 @@ export function sanitizeAppearance(raw: unknown): Appearance {
   if (typeof r.font === "string" && FONT_BY_ID[r.font]) a.font = r.font;
   if (typeof r.fontSize === "number" && Number.isFinite(r.fontSize))
     a.fontSize = Math.min(20, Math.max(12, Math.round(r.fontSize)));
+  if (CORNERS.includes(r.corners as Corners)) a.corners = r.corners as Corners;
   for (const k of ["ligatures", "rainbowIndent", "rainbowBrackets"] as const) {
     if (typeof r[k] === "boolean") a[k] = r[k] as boolean;
   }

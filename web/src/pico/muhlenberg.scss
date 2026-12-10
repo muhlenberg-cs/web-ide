@@ -63,7 +63,9 @@ html:root:not([data-theme]) {
     Consolas, monospace;
   --font-size: 15px;
   --font-size-monospace: 14px;
-  --border-radius: 3px;
+  // Settings > Appearance > Corners sets --corner-ui / --corner-box on <html>;
+  // without them ("Soft") every radius below keeps its shipped value.
+  --border-radius: var(--corner-ui, 3px);
   --outline-width: 2px;
 
   --background-color: var(--paper);
@@ -426,6 +428,13 @@ textarea {
 
 input[type="checkbox"][role="switch"] {
   --border-color: var(--hair);
+  // Square corners square the switch; any other choice keeps it a pill
+  // (the product only makes the radius larger than half its height).
+  border-radius: calc(var(--corner-ui, 0.0125em) * 100);
+
+  &::before {
+    border-radius: calc(var(--corner-ui, 0.5%) * 100);
+  }
 }
 
 kbd {
@@ -473,9 +482,27 @@ table {
 
 dialog > article {
   border: 1px solid var(--hair);
-  border-radius: 4px;
+  border-radius: var(--corner-box, 4px);
   background: var(--panel);
   box-shadow: var(--shadow);
+
+  > header {
+    border-top-left-radius: var(--corner-box, var(--border-radius));
+    border-top-right-radius: var(--corner-box, var(--border-radius));
+  }
+
+  > footer {
+    border-bottom-left-radius: var(--corner-box, var(--border-radius));
+    border-bottom-right-radius: var(--corner-box, var(--border-radius));
+  }
+}
+
+// Monaco's suggest list and hovers read this; it is unset by default, which
+// leaves them square as before.
+.monaco-editor .suggest-widget,
+.monaco-editor .suggest-details,
+.monaco-hover {
+  --vscode-cornerRadius-large: var(--corner-box);
 }
 
 // ---------- footer status line ----------
@@ -698,14 +725,9 @@ article:has(#util_setBin) {
     min-width: 0;
   }
 
-  // Keep the HDL toolbar on one row: the schematic button drops to its icon.
+  // Keep the HDL toolbar on one row.
   button.schematic-button {
     margin-right: 0.25rem !important;
-
-    .button-label,
-    .material-symbols-outlined:last-child {
-      display: none;
-    }
   }
 
   ._hdl_panel > header label {

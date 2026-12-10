@@ -1,4 +1,5 @@
 import {
+  CORNER_VARS,
   deriveAccent,
   monacoThemeData,
   resolveTheme,
@@ -6,7 +7,7 @@ import {
 } from "./apply";
 import { contrast, rgbDistance } from "./color";
 import { FAMILIES, THEMES } from "./themes";
-import { type AccentId, DEFAULT_APPEARANCE } from "./types";
+import { type AccentId, type Corners, DEFAULT_APPEARANCE } from "./types";
 
 const ACCENTS: AccentId[] = [
   "theme",
@@ -104,4 +105,63 @@ describe("appearance", () => {
       });
     }
   }
+
+  describe("corners", () => {
+    const pick = (id: string) => {
+      const theme = THEMES.find((t) => t.id === id);
+      if (!theme) throw new Error(`missing ${id}`);
+      return theme;
+    };
+    const cornerKeys = (v: Record<string, string>) =>
+      Object.keys(v).filter((k) => k.startsWith("--corner-"));
+
+    it("adds nothing for Soft, so the default output is unchanged", () => {
+      for (const id of ["csi-paper", "csi-night", "catppuccin-latte"]) {
+        const theme = pick(id);
+        const vars = themeVars(theme, DEFAULT_APPEARANCE);
+        expect(cornerKeys(vars)).toEqual([]);
+        expect(
+          themeVars(theme, { ...DEFAULT_APPEARANCE, corners: "soft" }),
+        ).toEqual(vars);
+      }
+      expect(
+        Object.keys(themeVars(pick("csi-paper"), DEFAULT_APPEARANCE)).every(
+          (k) => k.startsWith("--rainbow-"),
+        ),
+      ).toBe(true);
+    });
+
+    const table: Record<Exclude<Corners, "soft">, string[]> = {
+      square: ["0px", "0px", "0", "0"],
+      round: ["7px", "12px", "9", "8"],
+      rounder: ["14px", "18px", "14", "14"],
+    };
+    for (const [corners, [ui, box, part, wire]] of Object.entries(table) as [
+      Exclude<Corners, "soft">,
+      string[],
+    ][]) {
+      it(`emits the ${corners} radii with every theme and accent`, () => {
+        for (const [id, accent] of [
+          ["csi-paper", "theme"],
+          ["csi-night", "theme"],
+          ["csi-paper", "mint"],
+          ["catppuccin-latte", "theme"],
+          ["catppuccin-latte", "rose"],
+        ] as [string, AccentId][]) {
+          const vars = themeVars(pick(id), {
+            ...DEFAULT_APPEARANCE,
+            accent,
+            corners,
+          });
+          expect(vars["--corner-ui"]).toBe(ui);
+          expect(vars["--corner-box"]).toBe(box);
+          expect(vars["--corner-part"]).toBe(part);
+          expect(vars["--corner-wire"]).toBe(wire);
+          expect(cornerKeys(vars).sort()).toEqual(
+            Object.keys(CORNER_VARS[corners]).sort(),
+          );
+        }
+      });
+    }
+  });
 });

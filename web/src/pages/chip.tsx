@@ -23,6 +23,7 @@ import {
 import { useStateInitializer } from "@nand2tetris/components/react.js";
 import { BaseContext } from "@nand2tetris/components/stores/base.context.js";
 import { hasBuiltinChip } from "@nand2tetris/simulator/chip/builtins/index.js";
+import { Clock } from "@nand2tetris/simulator/chip/clock.js";
 import { HDL } from "@nand2tetris/simulator/languages/hdl.js";
 import { Timer } from "@nand2tetris/simulator/timer.js";
 import { AppContext } from "../App.context";
@@ -34,8 +35,9 @@ import { Editor } from "../shell/editor";
 import { Accordian, Panel } from "../shell/panel";
 import { TestPanel } from "../shell/test_panel";
 import { zip } from "../shell/zip";
+import { SchematicView, schematicLink, schematicSource } from "./schematic";
 
-const SCHEMATIC_URL = "https://muhlenberg-cs.github.io/csi240/schematic/";
+const CHIP_VIEW_KEY = "/chip-view";
 
 interface CompileInput {
   hdl: string;
@@ -224,52 +226,120 @@ export const Chip = () => {
     URL.revokeObjectURL(url);
   };
 
-  // Muhlenberg fork: send this chip, plus any of the student's own chips it
-  // uses from the same folder, to the CSI 240 schematic viewer.
+  // Muhlenberg fork: the schematic viewer, as a tab beside the pins and in
+  // its own browser tab. It draws this chip plus any of the student's own
+  // chips it uses from the same folder.
+  const [chipView, setChipView] = useState<"pins" | "schematic">(() =>
+    localStorage.getItem(CHIP_VIEW_KEY) === "schematic" ? "schematic" : "pins",
+  );
+  const [schematicOpened, setSchematicOpened] = useState(
+    chipView === "schematic",
+  );
+  const showView = (view: "pins" | "schematic") => {
+    setChipView(view);
+    if (view === "schematic") setSchematicOpened(true);
+    try {
+      localStorage.setItem(CHIP_VIEW_KEY, view);
+    } catch {
+      // Not fatal: the choice just isn't remembered.
+    }
+  };
+  const [gotoLine, setGotoLine] = useState<number>();
+  useEffect(() => {
+    setGotoLine(undefined);
+  }, [state.controls.project, state.controls.chipName]);
+  // Clear first so a second click on the same part highlights it again.
+  const gotoFromDrawing = (line: number) => {
+    setGotoLine(undefined);
+    requestAnimationFrame(() => setGotoLine(line));
+  };
+
+  const [projectFiles, setProjectFiles] = useState<
+    { name: string; content: string }[]
+  >([]);
+  useEffect(() => {
+    if (!schematicOpened) return;
+    let active = true;
+    (async () => {
+      const files = await actions.getProjectFiles();
+      const read = await Promise.all(
+        files.map(async (file) => ({
+          name: file.name,
+          content: await file.content,
+        })),
+      );
+      if (active) setProjectFiles(read);
+    })();
+    return () => {
+      active = false;
+    };
+    // Re-read when the folder or the chip changes; edits to the open chip
+    // come from the editor itself.
+  }, [
+    schematicOpened,
+    state.controls.project,
+    state.controls.chipName,
+    tstDir,
+  ]);
+
+  const drawable =
+    state.controls.chipName != "" && !state.controls.usingBuiltin;
+  const viewerSource = useMemo(
+    () =>
+      drawable
+        ? schematicSource(state.controls.chipName, hdl, projectFiles)
+        : undefined,
+    [drawable, state.controls.chipName, hdl, projectFiles],
+  );
+
   const openSchematic = async () => {
     // Open the tab inside the click so popup blockers allow it, then fill it.
     const win = window.open("", "_blank");
     const files = await actions.getProjectFiles();
-    const sources = new Map<string, string>();
-    for (const file of files) {
-      sources.set(file.name.replace(/\.hdl$/, ""), await file.content);
-    }
-    const main = state.controls.chipName;
-    sources.set(main, hdl);
-    // The part calls in a chip's PARTS section, ignoring comments. Stubs and
-    // BUILTIN chips have none, so the viewer uses its own built-in version.
-    const partsOf = (name: string) =>
-      [
-        ...(
-          (sources.get(name) ?? "")
-            .replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, "")
-            .split(/PARTS\s*:/)[1] ?? ""
-        ).matchAll(/([A-Za-z_]\w*)\s*\(/g),
-      ].map((match) => match[1]);
-    const used = new Set<string>([main]);
-    const queue = [main];
-    while (queue.length) {
-      for (const name of partsOf(queue.shift() ?? "")) {
-        if (!used.has(name) && sources.has(name) && partsOf(name).length) {
-          used.add(name);
-          queue.push(name);
-        }
-      }
-    }
-    const all = [...used].map((name) => (sources.get(name) ?? "").trim());
-    const bytes = new TextEncoder().encode(`${all.join("\n\n")}\n`);
-    let binary = "";
-    for (const b of bytes) binary += String.fromCharCode(b);
-    const encoded = btoa(binary)
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "");
-    const url = `${SCHEMATIC_URL}#hdl=${encoded}`;
+    const read = await Promise.all(
+      files.map(async (file) => ({
+        name: file.name,
+        content: await file.content,
+      })),
+    );
+    const url = schematicLink(
+      schematicSource(state.controls.chipName, hdl, read),
+    );
     if (win) {
       win.opener = null;
       win.location.href = url;
     } else {
       window.location.href = url;
+    }
+  };
+
+  // Open one of the student's chips from the folder the drawing came from.
+  const openChipByName = (name: string) => {
+    if (!state.dir) return;
+    if (!projectFiles.some((file) => file.name === `${name}.hdl`)) return;
+    actions.loadChip(`${state.dir}/${name}.hdl`);
+  };
+
+  const setInputFromDrawing = (name: string, value: number) => {
+    const pin = state.sim.chip[0]?.ins.get(name);
+    if (!pin || state.sim.invalid) return;
+    if (pin.busVoltage === value) return;
+    pin.busVoltage = value;
+    actions.eval();
+  };
+
+  const clockFromDrawing = (action: "tick" | "tock" | "step" | "reset") => {
+    if (state.sim.invalid || !state.sim.clocked) return;
+    const clock = Clock.get();
+    if (action === "reset") {
+      clockActions.reset();
+    } else if (action === "tick") {
+      if (clock.isLow) clockActions.toggle();
+    } else if (action === "tock") {
+      if (clock.isHigh) clockActions.toggle();
+    } else {
+      if (clock.isLow) clockActions.toggle();
+      clockActions.toggle();
     }
   };
 
@@ -358,16 +428,12 @@ export const Chip = () => {
             </button>
             <button
               className="schematic-button"
-              aria-label={t`Open in schematic viewer`}
+              aria-label={t`Open the schematic viewer in a new tab`}
               onClick={openSchematic}
               disabled={state.controls.chipName == ""}
-              data-tooltip={t`Draw this chip in the schematic viewer`}
+              data-tooltip={t`Open the schematic viewer in a new tab`}
               data-placement="left"
             >
-              <Icon name="schema" />
-              <span className="button-label">
-                <Trans>Schematic</Trans>
-              </span>
               <Icon name="open_in_new" />
             </button>
           </fieldset>
@@ -378,7 +444,9 @@ export const Chip = () => {
         className="flex-1"
         value={hdl}
         error={state.controls.error}
+        highlight={gotoLine}
         onChange={async (source) => {
+          setGotoLine(undefined);
           setHdl(source);
           if (!state.controls.usingBuiltin) {
             actions.saveChip(source);
@@ -466,11 +534,58 @@ export const Chip = () => {
           <div>
             <Trans>Chip</Trans> {state.controls.chipName}
           </div>
+          <fieldset
+            role="radiogroup"
+            className="chip-view-switch"
+            aria-label={t`Show the chip as`}
+          >
+            <label>
+              <input
+                type="radio"
+                name="chip-view"
+                checked={chipView === "pins"}
+                onChange={() => showView("pins")}
+              />
+              <Trans>Pins</Trans>
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="chip-view"
+                checked={chipView === "schematic"}
+                onChange={() => showView("schematic")}
+              />
+              <span aria-hidden="true">
+                <Icon name="schema" />
+              </span>
+              <Trans>Schematic</Trans>
+            </label>
+          </fieldset>
           {chipButtons}
         </>
       }
     >
-      {state.sim.invalid ? (
+      {schematicOpened && (
+        <div className="schematic-slot" hidden={chipView !== "schematic"}>
+          <SchematicView
+            source={viewerSource}
+            chipName={state.controls.chipName}
+            emptyReason={
+              state.controls.chipName == ""
+                ? t`Choose a chip to draw it.`
+                : state.controls.usingBuiltin
+                  ? t`The builtin version has no parts to draw. Turn off Builtin to see your own circuit.`
+                  : undefined
+            }
+            sim={state.sim}
+            onGoto={gotoFromDrawing}
+            onOpenChip={openChipByName}
+            onInput={setInputFromDrawing}
+            onClock={clockFromDrawing}
+          />
+        </div>
+      )}
+      {chipView === "schematic" ? null : state.sim.invalid ? (
         <Trans>Syntax errors in the HDL code or test</Trans>
       ) : (
         state.controls.chipName != "" && (
@@ -530,7 +645,9 @@ export const Chip = () => {
 
   return (
     <>
-      <div className="Page ChipPage grid">
+      <div
+        className={`Page ChipPage grid ${chipView === "schematic" ? "show-schematic" : ""}`}
+      >
         {hdlPanel}
         {pinsPanel}
         {testPanel}

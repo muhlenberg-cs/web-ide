@@ -1,5 +1,5 @@
 // The Appearance part of the Settings dialog: theme family and mode, accent,
-// code font and size, ligatures, rainbow indentation and brackets, with a
+// corners, code font and size, ligatures, rainbow indentation and brackets, with a
 // live preview. Rendered as <dt>/<dd> pairs inside the settings <dl>.
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
@@ -10,11 +10,22 @@ import {
   useContext,
 } from "react";
 import { AppContext, type Theme } from "../App.context";
-import { deriveAccent, fontFor, PASTELS, resolveTheme } from "./apply";
+import {
+  CORNER_VARS,
+  deriveAccent,
+  fontFor,
+  PASTELS,
+  resolveTheme,
+} from "./apply";
 import { FONTS } from "./fonts";
 import { indentBands } from "./rainbow";
 import { FAMILIES, FAMILY_BY_ID, THEME_BY_ID } from "./themes";
-import { type AccentId, DEFAULT_APPEARANCE, type ThemeDef } from "./types";
+import {
+  type AccentId,
+  type Corners,
+  DEFAULT_APPEARANCE,
+  type ThemeDef,
+} from "./types";
 import "./appearance-settings.scss";
 
 const ACCENT_LABELS: Record<AccentId, () => string> = {
@@ -26,6 +37,18 @@ const ACCENT_LABELS: Record<AccentId, () => string> = {
   sky: () => t`Sky`,
   lavender: () => t`Lavender`,
 };
+
+const CORNER_LABELS: Record<Corners, () => string> = {
+  square: () => t`Square`,
+  soft: () => t`Soft`,
+  round: () => t`Round`,
+  rounder: () => t`Rounder`,
+};
+
+/** The panel radius each choice gives; "soft" is the shipped 4px dialogs. */
+function boxRadius(c: Corners): string {
+  return c === "soft" ? "4px" : CORNER_VARS[c]["--corner-box"];
+}
 
 type Tok = [cls: string, text: string];
 
@@ -335,6 +358,39 @@ export function AppearanceSettings() {
               </label>
             );
           })}
+        </div>
+      </dd>
+
+      <dt id="appearance-corners-label">
+        <Trans>Corners</Trans>
+      </dt>
+      <dd>
+        <div
+          className="corner-row"
+          role="radiogroup"
+          aria-labelledby="appearance-corners-label"
+        >
+          {(Object.keys(CORNER_LABELS) as Corners[]).map((id) => (
+            <label
+              key={id}
+              className="corner-choice"
+              data-selected={appearance.corners === id}
+            >
+              <input
+                type="radio"
+                name="appearance-corners"
+                value={id}
+                checked={appearance.corners === id}
+                onChange={() => setAppearance({ corners: id })}
+              />
+              <i
+                className="corner-shape"
+                style={{ borderTopLeftRadius: boxRadius(id) }}
+                aria-hidden="true"
+              />
+              <span>{CORNER_LABELS[id]()}</span>
+            </label>
+          ))}
         </div>
       </dd>
 

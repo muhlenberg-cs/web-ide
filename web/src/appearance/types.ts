@@ -94,6 +94,9 @@ export type AccentId =
   | "sky"
   | "lavender";
 
+/** How round controls and panels are; "soft" is the shipped look. */
+export type Corners = "square" | "soft" | "round" | "rounder";
+
 /** What the student picks; stored as JSON under localStorage "/appearance". */
 export interface Appearance {
   family: string; // FamilyDef.id, default "csi240"
@@ -105,6 +108,7 @@ export interface Appearance {
   ligatures: boolean; // default false
   rainbowIndent: boolean; // default false
   rainbowBrackets: boolean; // default false
+  corners: Corners; // default "soft"
 }
 
 export const DEFAULT_APPEARANCE: Appearance = {
@@ -115,4 +119,5 @@ export const DEFAULT_APPEARANCE: Appearance = {
   ligatures: false,
   rainbowIndent: false,
   rainbowBrackets: false,
+  corners: "soft",
 };

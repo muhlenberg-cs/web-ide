@@ -8,6 +8,7 @@ import { FAMILY_BY_ID, THEME_BY_ID } from "./themes";
 import type {
   AccentId,
   Appearance,
+  Corners,
   FontDef,
   Hex,
   Mode,
@@ -50,6 +51,35 @@ const CSI_ACCENTS: Record<string, AccentSet> = {
     accentBtn: "#e8551b",
     accentBtnHover: "#ff7a3c",
     onAccent: "#ffffff",
+  },
+};
+
+/**
+ * Corner radii for every choice but "soft" (which leaves each stylesheet's
+ * own fallback in charge). Shared with the schematic viewer: --corner-part
+ * and --corner-wire are unitless SVG radii.
+ */
+export const CORNER_VARS: Record<
+  Exclude<Corners, "soft">,
+  Record<string, string>
+> = {
+  square: {
+    "--corner-ui": "0px",
+    "--corner-box": "0px",
+    "--corner-part": "0",
+    "--corner-wire": "0",
+  },
+  round: {
+    "--corner-ui": "7px",
+    "--corner-box": "12px",
+    "--corner-part": "9",
+    "--corner-wire": "8",
+  },
+  rounder: {
+    "--corner-ui": "14px",
+    "--corner-box": "18px",
+    "--corner-part": "14",
+    "--corner-wire": "14",
   },
 };
 
@@ -146,6 +176,9 @@ export function themeVars(
 
   // The system font leaves muhlenberg.scss's stack in charge, as before.
   if (a.font !== "system") vars["--font-family-monospace"] = fontFor(a).family;
+
+  if (a.corners !== "soft" && a.corners in CORNER_VARS)
+    Object.assign(vars, CORNER_VARS[a.corners]);
 
   if (isDefaultLook(theme, a.accent)) return vars;
 

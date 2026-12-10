@@ -14,7 +14,7 @@
 
   .storage-option {
     border: var(--border-width) solid #888;
-    border-radius: var(--border-radius);
+    border-radius: var(--corner-box, var(--border-radius));
     padding: var(--spacing);
     display: flex;
     flex-direction: column;
