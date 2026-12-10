@@ -14,7 +14,12 @@ let stop = false;
 
 export const GA4_ID = import.meta.env.VITE_GA4_ID ?? "G-0VTR5BJFQP";
 
+// Muhlenberg fork: analytics are switched off. Nothing is sent to Google, and
+// the consent banner never shows. Flip this to restore upstream behaviour.
+const TRACKING_ENABLED = false;
+
 export function startTracking() {
+  if (!TRACKING_ENABLED) return;
   ReactGA.initialize(GA4_ID);
   ReactGA.send("pageview");
 }
@@ -24,6 +29,7 @@ export function stopTracking() {
 }
 
 function trackPage(page: string) {
+  if (!TRACKING_ENABLED) return;
   ReactGA.send({ hitType: "pageview", page });
 }
 
@@ -54,7 +60,7 @@ function trackEvent(
   label?: string,
   value?: number,
 ) {
-  if (stop) return;
+  if (stop || !TRACKING_ENABLED) return;
 
   const event: TrackingEvent =
     typeof ev === "string"
@@ -83,9 +89,12 @@ function trackEvent(
 export function useTracking() {
   const stored = localStorage[PATH] ?? UNKNOWN;
 
-  const [canTrack, setCanTrack] = useState<boolean>(stored === YES);
+  const [canTrack, setCanTrack] = useState<boolean>(
+    TRACKING_ENABLED && stored === YES,
+  );
   const [haveAsked, setHaveAsked] = useState<boolean>(
-    ASKED.includes(stored) ||
+    !TRACKING_ENABLED ||
+      ASKED.includes(stored) ||
       // Technically deprecated
       navigator.doNotTrack === "1",
   );

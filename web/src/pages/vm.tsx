@@ -20,6 +20,7 @@ import { isPath } from "../shell/file_select";
 import { Panel } from "../shell/panel";
 import { TestPanel } from "../shell/test_panel";
 import "./vm.scss";
+import { Icon } from "../pico/icon";
 
 const ERROR_MESSAGES: Record<ERRNO, string> = {
   [ERRNO.SYS_WAIT_DURATION_NOT_POSITIVE]: t`Duration must be positive (Sys.wait)`,
@@ -237,7 +238,7 @@ const VM = () => {
                       data-tooltip={t`Load files`}
                       data-placement="bottom"
                     >
-                      📂
+                      <Icon name="folder_open" />
                     </button>
                   }
                   runner={vmRunner.current}

@@ -1,0 +1,719 @@
+// Muhlenberg CSI 240 theme for the nand2tetris IDE.
+// Hairline ink on warm paper with one signal-orange accent, shared with the
+// CSI 240 schematic viewer. Kept in one file so upstream merges stay simple:
+// it only maps Pico and app variables and restyles chrome.
+
+html:root[data-theme="light"],
+html:root:not([data-theme]) {
+  --paper: #f4f0e6;
+  --panel: #fbf8f1;
+  --ink: #23211d;
+  --ink-2: #6a6458;
+  --ink-3: #a59e90;
+  --hair: #d6cfbf;
+  --hair-2: #e6e0d2;
+  --accent: #e8551b;
+  --accent-ink: #b43d0c;
+  --accent-soft: #fbe2d4;
+  --accent-btn: #c2440f;
+  --accent-btn-hover: #9e3609;
+  --bad: #c3352b;
+  --bad-soft: #f8dcd8;
+  --bad-strong: #f1b9b2;
+  --good: #2e7a4d;
+  --good-soft: #dcefe3;
+  --good-strong: #b5dcc3;
+  --warn-soft: #f5e7c2;
+  --shadow: 0 8px 24px rgb(35 33 29 / 0.14), 0 1px 3px rgb(35 33 29 / 0.1);
+  color-scheme: light;
+}
+
+html:root[data-theme="dark"] {
+  --paper: #161511;
+  --panel: #1d1c17;
+  --ink: #ece6d7;
+  --ink-2: #aaa293;
+  --ink-3: #6f695d;
+  --hair: #3a372f;
+  --hair-2: #2a2822;
+  --accent: #ff7a3c;
+  --accent-ink: #ff9a66;
+  --accent-soft: #3b2216;
+  --accent-btn: #e8551b;
+  --accent-btn-hover: #ff7a3c;
+  --bad: #ff6a5a;
+  --bad-soft: #3d1a17;
+  --bad-strong: #6b2620;
+  --good: #6cc38f;
+  --good-soft: #17301f;
+  --good-strong: #24502f;
+  --warn-soft: #3a3016;
+  --shadow: 0 10px 28px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+// Pico and app variables, mapped onto the palette. Both selectors are needed
+// so these beat Pico's own [data-theme] blocks.
+html:root[data-theme="light"],
+html:root[data-theme="dark"],
+html:root:not([data-theme]) {
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+    system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-family-monospace: "SF Mono", ui-monospace, "JetBrains Mono", Menlo,
+    Consolas, monospace;
+  --font-size: 15px;
+  --font-size-monospace: 14px;
+  --border-radius: 3px;
+  --outline-width: 2px;
+
+  --background-color: var(--paper);
+  --color: var(--ink);
+  --text-color: var(--ink);
+  --h1-color: var(--ink);
+  --h2-color: var(--ink);
+  --h3-color: var(--ink);
+  --h4-color: var(--ink);
+  --h5-color: var(--ink);
+  --h6-color: var(--ink);
+  --muted-color: var(--ink-2);
+  --muted-border-color: var(--hair);
+
+  --primary: var(--accent-ink);
+  --primary-hover: var(--accent-btn-hover);
+  --primary-focus: color-mix(in srgb, var(--accent) 28%, transparent);
+  --primary-inverse: #fff;
+  --secondary: var(--ink-2);
+  --secondary-hover: var(--ink);
+  --secondary-focus: color-mix(in srgb, var(--ink-2) 25%, transparent);
+  --secondary-inverse: var(--paper);
+  --contrast: var(--ink);
+  --contrast-hover: var(--ink);
+  --contrast-focus: color-mix(in srgb, var(--ink) 20%, transparent);
+  --contrast-inverse: var(--paper);
+
+  --card-background-color: var(--panel);
+  --card-border-color: var(--hair);
+  --card-sectionning-background-color: var(--paper);
+  --card-box-shadow: var(--shadow);
+
+  --form-element-background-color: var(--panel);
+  --form-element-active-background-color: var(--panel);
+  --form-element-border-color: var(--hair);
+  --form-element-active-border-color: var(--accent);
+  --form-element-focus-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  --form-element-color: var(--ink);
+  --form-element-placeholder-color: var(--ink-2);
+  --form-element-disabled-background-color: var(--hair-2);
+  --form-element-disabled-border-color: var(--hair);
+  --form-element-disabled-opacity: 0.6;
+  --form-element-invalid-border-color: var(--bad);
+  --form-element-invalid-active-border-color: var(--bad);
+  --form-element-valid-border-color: var(--good);
+  --form-element-valid-active-border-color: var(--good);
+
+  --switch-background-color: var(--hair);
+  --switch-checked-background-color: var(--accent-btn);
+  --switch-color: #fff;
+
+  --range-border-color: var(--hair);
+  --range-active-border-color: var(--ink-3);
+  --range-thumb-border-color: var(--paper);
+  --range-thumb-color: var(--ink-2);
+  --range-thumb-hover-color: var(--ink);
+  --range-thumb-active-color: var(--accent-btn);
+
+  --code-background-color: var(--hair-2);
+  --code-color: var(--ink);
+  --code-kbd-background-color: var(--ink);
+  --code-kbd-color: var(--paper);
+
+  --table-border-color: var(--hair-2);
+  --table-row-stripped-background-color: color-mix(
+    in srgb,
+    var(--hair-2) 45%,
+    transparent
+  );
+
+  --mark-background-color: var(--accent-soft);
+  --mark-color: var(--ink);
+  --mark-error-color: var(--bad-soft);
+  --compiler-err-color: var(--bad-soft);
+  --light-grey: var(--hair);
+  --disabled: var(--ink-3);
+
+  --dropdown-background-color: var(--panel);
+  --dropdown-border-color: var(--hair);
+  --dropdown-color: var(--ink);
+  --dropdown-hover-background-color: var(--hair-2);
+  --dropdown-box-shadow: var(--shadow);
+
+  --tooltip-background-color: var(--ink);
+  --tooltip-color: var(--paper);
+
+  --modal-overlay-background-color: color-mix(
+    in srgb,
+    var(--paper) 55%,
+    transparent
+  );
+  --modal-overlay-backdrop-filter: none;
+
+  --accordion-border-color: var(--hair);
+  --accordion-close-summary-color: var(--ink);
+  --accordion-open-summary-color: var(--ink);
+  --accordion-active-summary-color: var(--accent-ink);
+
+  --progress-background-color: var(--hair-2);
+  --progress-color: var(--accent);
+
+  // App-specific status and diff colours.
+  --status-info-bg-color: transparent;
+  --status-success-bg-color: var(--good-soft);
+  --status-warning-bg-color: var(--warn-soft);
+  --status-error-bg-color: var(--bad-soft);
+  --diff-highlight-error-line-bg-color: var(--bad-soft);
+  --diff-highlight-error-cell-bg-color: var(--bad-strong);
+  --diff-highlight-correct-line-bg-color: var(--good-soft);
+  --diff-highlight-correct-cell-bg-color: var(--good-strong);
+}
+
+// ---------- browser surfaces ----------
+
+html {
+  accent-color: var(--accent-btn);
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: inherit;
+}
+
+* {
+  scrollbar-color: var(--hair) transparent;
+  scrollbar-width: thin;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+body {
+  font-feature-settings: "tnum" 1;
+}
+
+// ---------- header ----------
+
+#root > header {
+  align-items: center;
+  border-bottom: 1px solid var(--hair);
+  background: var(--paper);
+  min-height: 44px;
+  padding: 0 0.75rem 0 1rem;
+
+  > nav {
+    align-items: center;
+  }
+
+  nav ul {
+    margin: 0;
+    align-items: center;
+  }
+
+  nav li {
+    padding: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand a {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .brand-mark {
+    font-family: var(--font-family-monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-weight: 650;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .crumb {
+    color: var(--ink-2);
+
+    &::before {
+      content: "/";
+      color: var(--ink-3);
+      margin-right: 0.6rem;
+    }
+
+    &.file {
+      color: var(--ink);
+      font-family: var(--font-family-monospace);
+      font-size: 0.85rem;
+    }
+  }
+
+  ul.icon-list {
+    gap: 0.1rem;
+    margin-right: 0;
+
+    li {
+      margin: 0;
+      padding: 0;
+      width: 36px;
+      height: 44px;
+      justify-content: center;
+      color: var(--ink-2);
+      border-bottom: 2px solid transparent;
+      border-top: 2px solid transparent;
+      transition:
+        color 0.15s ease-out,
+        border-color 0.15s ease-out;
+
+      &:hover {
+        color: var(--ink);
+      }
+
+      &.active {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+      }
+
+      &.divider {
+        width: 1px;
+        height: 20px;
+        background: var(--hair);
+        margin: 0 0.4rem;
+        cursor: default;
+        border: 0;
+      }
+    }
+
+    .material-symbols-outlined {
+      font-size: 21px;
+      font-variation-settings:
+        "FILL" 0,
+        "wght" 350,
+        "GRAD" 0,
+        "opsz" 20;
+    }
+  }
+}
+
+// ---------- panels: regions of one sheet, divided by hairlines ----------
+
+article.panel {
+  border: 0;
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  background: var(--panel);
+
+  > header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--hair);
+    min-height: 38px;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  > footer {
+    background: var(--paper);
+    border-top: 1px solid var(--hair);
+    margin: 0;
+    padding: 0.35rem 0.6rem;
+  }
+}
+
+details {
+  > summary {
+    background: var(--paper);
+    border-bottom: 1px solid var(--hair);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &[open] > summary {
+    margin-bottom: 0;
+  }
+}
+
+// ---------- controls ----------
+
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  --background-color: var(--panel);
+  --border-color: var(--hair);
+  --color: var(--ink);
+  --box-shadow: none;
+  font-weight: 500;
+  transition:
+    background-color 0.12s ease-out,
+    border-color 0.12s ease-out,
+    color 0.12s ease-out;
+
+  &:is(:hover, :active, :focus):not(:disabled) {
+    --background-color: var(--hair-2);
+    --border-color: var(--ink-3);
+    --color: var(--ink);
+  }
+
+  &:focus {
+    --box-shadow: none;
+  }
+
+  &.primary,
+  &[aria-pressed="true"] {
+    --background-color: var(--accent-btn);
+    --border-color: var(--accent-btn);
+    --color: #fff;
+
+    &:is(:hover, :active, :focus):not(:disabled) {
+      --background-color: var(--accent-btn-hover);
+      --border-color: var(--accent-btn-hover);
+      --color: #fff;
+    }
+  }
+
+  &.secondary,
+  &.outline {
+    --background-color: transparent;
+    --color: var(--ink-2);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+
+  .material-symbols-outlined {
+    font-size: 19px;
+    line-height: 1;
+    vertical-align: -0.2em;
+  }
+}
+
+select,
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+textarea {
+  --box-shadow: none;
+}
+
+input[type="checkbox"][role="switch"] {
+  --border-color: var(--hair);
+}
+
+kbd {
+  font-size: 0.8em;
+}
+
+// Pin value chips: quiet when 0, orange when 1.
+.pin-control {
+  background: var(--hair-2) !important;
+  border-color: var(--hair) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-family-monospace);
+}
+
+// ---------- tabs ----------
+
+[role="tablist"] {
+  --border: 1px solid var(--hair);
+  --border-empty: 1px solid var(--panel);
+}
+
+[role="tab"] {
+  color: var(--ink-2);
+  font-size: 0.88rem;
+
+  &:has(:checked),
+  &[aria-selected="true"] {
+    color: var(--ink);
+    box-shadow: inset 0 2px 0 var(--accent);
+  }
+}
+
+// ---------- tables ----------
+
+table {
+  font-variant-numeric: tabular-nums;
+
+  th {
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+}
+
+// ---------- dialogs ----------
+
+dialog > article {
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+// ---------- footer status line ----------
+
+#root > footer {
+  border-top: 1px solid var(--hair);
+  background: var(--paper);
+  padding: 0;
+  min-height: 28px;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+
+  .StatusLine {
+    flex: 1;
+    padding: 0.3rem 1rem;
+    min-height: 28px;
+
+    &.status-success {
+      color: var(--good);
+    }
+    &.status-error {
+      color: var(--bad);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}
+
+// ---------- pins: 0 is quiet paper, 1 is lit orange ----------
+
+table.pinout {
+  th,
+  td {
+    border-color: var(--hair-2);
+  }
+
+  tbody button {
+    --background-color: var(--panel);
+    --border-color: var(--hair);
+    --color: var(--ink-2);
+    min-width: 1.6em;
+
+    &[data-bit="1"] {
+      --background-color: var(--accent-soft);
+      --border-color: var(--accent);
+      --color: var(--accent-ink);
+      font-weight: 650;
+    }
+  }
+}
+
+html [role="group"] {
+  button,
+  [role="button"],
+  input,
+  select {
+    &.colored {
+      background-color: var(--panel);
+      color: var(--ink);
+      border-color: var(--hair);
+      font-family: var(--font-family-monospace);
+    }
+
+    &[aria-current="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+  }
+}
+
+// ---------- run bar ----------
+
+.run-speed {
+  margin-left: 0.9rem;
+  gap: 0.15rem;
+  font-size: inherit;
+  color: var(--ink-2);
+}
+
+// ---------- chip page: schematic hand-off ----------
+
+button.schematic-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.5rem !important;
+  white-space: nowrap;
+
+  .button-label {
+    font-size: 0.85rem;
+  }
+
+  .material-symbols-outlined:last-child {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+}
+
+// ---------- bitmap editor ----------
+
+#root .BitmapPage {
+  .tab-container .tab-button {
+    background: transparent;
+    color: var(--ink-2);
+    border: 0;
+    border-radius: 0;
+    box-shadow: inset 0 2px 0 transparent;
+
+    &.active {
+      background: transparent;
+      color: var(--ink);
+      border: 0;
+      box-shadow: inset 0 2px 0 var(--accent);
+      font-weight: 600;
+    }
+
+    &:hover:not(.active) {
+      background: var(--hair-2);
+      color: var(--ink);
+    }
+  }
+
+  .row-label,
+  .col-label {
+    color: var(--ink-2) !important;
+  }
+}
+
+// ---------- converter page: one sheet ----------
+
+article:has(#util_setBin) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+
+  > header {
+    margin: 0;
+    padding: 1.25rem 1rem 0.75rem;
+    background: transparent;
+    border-bottom: 1px solid var(--hair);
+
+    h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 650;
+    }
+  }
+
+  dl,
+  dt,
+  dd {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  dt,
+  dd {
+    border-bottom: 1px solid var(--hair-2) !important;
+    padding: 0.5rem 1rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+}
+
+// ---------- about page ----------
+
+.about-page {
+  max-width: 70ch;
+  padding: 1.5rem 1rem 3rem;
+  margin: 0;
+}
+
+// ---------- small screens ----------
+
+@media (max-width: 720px) {
+  #root > header {
+    padding: 0 0.25rem 0 0.75rem;
+    gap: 0.5rem;
+
+    > nav {
+      min-width: 0;
+    }
+
+    nav > ul:first-child,
+    .brand {
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+
+    .crumb,
+    .brand-name {
+      display: none;
+    }
+
+    ul.icon-list {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+
+      li {
+        flex: 0 0 auto;
+        width: 32px;
+      }
+    }
+  }
+
+  #root > main {
+    min-width: 0;
+  }
+
+  // Keep the HDL toolbar on one row: the schematic button drops to its icon.
+  button.schematic-button {
+    margin-right: 0.25rem !important;
+
+    .button-label,
+    .material-symbols-outlined:last-child {
+      display: none;
+    }
+  }
+
+  ._hdl_panel > header label {
+    white-space: nowrap;
+  }
+}
+
+// VM page: upstream hard-codes antiquewhite for the current row.
+#root tr.highlight {
+  background-color: var(--accent-soft);
+}

@@ -265,6 +265,7 @@ const Pin = ({
               style={internal ? { backgroundColor: "grey" } : {}}
               onClick={() => toggle?.(pin.pin, i)}
               data-testid={`pin-${i}`}
+              data-bit={v}
             >
               {v}
             </button>

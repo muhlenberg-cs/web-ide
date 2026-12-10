@@ -17,6 +17,7 @@ import { isPath } from "../shell/file_select";
 import { Panel } from "../shell/panel";
 import URLs from "../urls";
 import "./asm.scss";
+import { Icon } from "../pico/icon";
 
 export const Asm = () => {
   const { filePicker } = useContext(AppContext);
@@ -166,7 +167,7 @@ export const Asm = () => {
                       data-tooltip={t`Load file`}
                       data-placement="bottom"
                     >
-                      📂
+                      <Icon name="folder_open" />
                     </button>
                   }
                   overrideTooltips={{ step: "Translate", run: "Translate all" }}
@@ -182,7 +183,7 @@ export const Asm = () => {
                   data-placement="left"
                   onClick={downloadAsm}
                 >
-                  ⬇️
+                  <Icon name="download" />
                 </button>
               </fieldset>
             )}
@@ -242,7 +243,7 @@ export const Asm = () => {
                   data-placement="left"
                   onClick={loadToCpu}
                 >
-                  ↩️
+                  <Icon name="memory" />
                 </button>
                 {!localFsRoot && (
                   <button
@@ -250,7 +251,7 @@ export const Asm = () => {
                     data-placement="left"
                     onClick={downloadHack}
                   >
-                    ⬇️
+                    <Icon name="download" />
                   </button>
                 )}
               </fieldset>
@@ -309,7 +310,9 @@ export const Asm = () => {
               {state.compareName && `: ${state.compareName}`}
             </div>
             <fieldset role="group">
-              <button onClick={loadCompare}>📂</button>
+              <button onClick={loadCompare}>
+                <Icon name="folder_open" />
+              </button>
             </fieldset>
             <div className="flex-1" />
             <fieldset role="group">

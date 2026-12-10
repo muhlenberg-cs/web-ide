@@ -17,6 +17,7 @@ import { Panel } from "../shell/panel";
 import { Tab, TabList } from "../shell/tabs";
 import URLs from "../urls";
 import "./compiler.scss";
+import { Icon } from "../pico/icon";
 
 export const Compiler = () => {
   const { setStatus, canUpgradeFs } = useContext(BaseContext);
@@ -199,7 +200,7 @@ export const Compiler = () => {
                 className="flex-0"
                 onClick={uploadFiles}
               >
-                📂
+                <Icon name="folder_open" />
               </button>
               <Padding />
               <button

@@ -76,8 +76,7 @@ export const Runbar = (props: {
           data-tooltip={props.overrideTooltips?.step ?? `Step`}
           data-placement="bottom"
         >
-          {/* <Icon name="play_arrow" /> */}
-          ➡️
+          <span className="material-symbols-outlined">arrow_forward</span>
         </button>
         <button
           className="flex-0"
@@ -95,8 +94,9 @@ export const Runbar = (props: {
           }
           data-placement="bottom"
         >
-          {/* <Icon name={runner.state.running ? "pause" : "fast_forward"} /> */}
-          {runner.state.running ? "⏸" : "️⏩"}
+          <span className="material-symbols-outlined">
+            {runner.state.running ? "pause" : "fast_forward"}
+          </span>
         </button>
         <button
           className="flex-0"
@@ -109,7 +109,7 @@ export const Runbar = (props: {
           data-tooltip={props.overrideTooltips?.reset ?? `Reset`}
           data-placement="bottom"
         >
-          {/* <Icon name="fast_rewind" /> */}⏮
+          <span className="material-symbols-outlined">first_page</span>
         </button>
       </fieldset>
       <div
@@ -128,11 +128,11 @@ export const Runbar = (props: {
         </span>
       </div>
       <div
+        className="run-speed"
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 16,
           fontWeight: "normal",
         }}
       >

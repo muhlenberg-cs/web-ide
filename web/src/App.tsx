@@ -21,7 +21,7 @@ import { Tooltip } from "./shell/Tooltip";
 import urls from "./urls";
 import "./pico/flex.scss";
 import "./pico/pico.scss";
-import { TrackingBanner } from "./tracking";
+import "./pico/muhlenberg.scss";
 import { updateVersion } from "./versions";
 
 i18n.load(messages);
@@ -90,7 +90,6 @@ function App() {
                   </ErrorBoundary>
                 </main>
                 <Footer />
-                <TrackingBanner />
               </Router>
               <Tooltip />
             </PageContextProvider>

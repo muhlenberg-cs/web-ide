@@ -314,7 +314,7 @@ export const Memory = forwardRef(
                 data-tooltip={loadTooltip?.value ?? "Load file"}
                 data-placement={loadTooltip?.placement ?? "bottom"}
               >
-                {/* <Icon name="upload_file" /> */}📂
+                <span className="material-symbols-outlined">upload_file</span>
               </button>
             )}
             {showClear && (
@@ -324,7 +324,7 @@ export const Memory = forwardRef(
                 data-tooltip={"Clear"}
                 data-placement="bottom"
               >
-                {/* <Icon name="upload_file" /> */}🆑
+                <span className="material-symbols-outlined">delete_sweep</span>
               </button>
             )}
             <input
@@ -340,8 +340,7 @@ export const Memory = forwardRef(
               data-tooltip={"Scroll to address"}
               data-placement="bottom"
             >
-              {/* <Icon name="move_down" /> */}
-              ⤵️
+              <span className="material-symbols-outlined">move_down</span>
             </button>
             <select value={fmt} onChange={(e) => doSetFormat(e.target.value)}>
               {FORMATS.filter(

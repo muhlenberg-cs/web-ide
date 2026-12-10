@@ -5,7 +5,7 @@ import * as monacoT from "monaco-editor";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AppContext } from "../App.context";
 import { Decoration, HighlightType } from "./editor";
-import "./monacoSetup";
+import { defineCsiThemes } from "./monacoSetup";
 
 const isRangeVisible = (
   editor: monacoT.editor.IStandaloneCodeEditor | undefined,
@@ -64,8 +64,8 @@ export const makeDecorations = (
   return editor.deltaDecorations(decorations, nextDecoration);
 };
 
-export const MONACO_LIGHT_THEME = "vs";
-export const MONACO_DARK_THEME = "vs-dark";
+export const MONACO_LIGHT_THEME = "csi-paper";
+export const MONACO_DARK_THEME = "csi-night";
 export const Monaco = ({
   value,
   onChange,
@@ -178,11 +178,11 @@ export const Monaco = ({
       monaco.current = mon;
       editor.current = ed;
       editor.current?.updateOptions({
-        fontFamily: `"JetBrains Mono", source-code-pro, Menlo, Monaco,
+        fontFamily: `"SF Mono", ui-monospace, "JetBrains Mono", source-code-pro, Menlo, Monaco,
       Consolas, "Roboto Mono", "Ubuntu Monospace", "Noto Mono", "Oxygen Mono",
       "Liberation Mono", monospace, "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", "Noto Color Emoji"`,
-        fontSize: 16,
+        fontSize: 14,
         minimap: {
           enabled: false,
         },
@@ -270,6 +270,8 @@ export const Monaco = ({
   return (
     <MonacoEditor
       options={{ readOnly: disabled }}
+      theme={codeTheme()}
+      beforeMount={defineCsiThemes}
       value={value}
       language={language}
       path={path}

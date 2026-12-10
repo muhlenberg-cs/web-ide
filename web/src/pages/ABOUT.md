@@ -1,3 +1,7 @@
+**This edition** is the Muhlenberg College CSI 240 copy of the official [Nand to Tetris IDE](https://nand2tetris.github.io/web-ide). The tools, simulator and tests are unchanged; only the look is new, and the Hardware Simulator can send a chip to the [CSI 240 schematic viewer](https://muhlenberg-cs.github.io/csi240/schematic/). It collects no analytics. Source: [muhlenberg-cs/web-ide](https://github.com/muhlenberg-cs/web-ide).
+
+---
+
 **Nand to Tetris IDE Online** is a web-based, integrated, set of tools that supports the learning and
 teaching of Nand to Tetris courses. It includes the following tools:
 

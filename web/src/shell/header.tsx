@@ -115,26 +115,45 @@ const Header = () => {
     <header>
       <nav style={{ width: "100%" }}>
         <ul>
-          <li>
-            <strong>
-              <a
-                href="https://nand2tetris.org"
-                target="_blank"
-                rel="noreferrer"
-              >
-                NAND2Tetris
-              </a>
-            </strong>
-            {TOOLS[pathname] && ` / ${TOOLS[pathname]}`}
-            {title && ` / ${title}`}
+          <li className="brand">
+            <a
+              className="brand-mark"
+              href="https://muhlenberg-cs.github.io/csi240/"
+              target="_blank"
+              rel="noreferrer"
+              title="CSI 240 course site"
+            >
+              CSI 240
+            </a>
+            <a
+              className="brand-name"
+              href="https://www.nand2tetris.org"
+              target="_blank"
+              rel="noreferrer"
+            >
+              nand2tetris IDE
+            </a>
+            {TOOLS[pathname] && (
+              <span className="crumb">{TOOLS[pathname]}</span>
+            )}
+            {title && <span className="crumb file">{title}</span>}
           </li>
         </ul>
         <ul className="icon-list">
           {headerButtons.map(
             ({ href, icon, onClick, tooltip, target, tool }) => {
-              return (
+              return [
+                icon === "menu_book" && (
+                  <li key="divider" className="divider" aria-hidden="true" />
+                ),
                 <li
                   key={icon}
+                  className={
+                    (tool && tool === pathname) ||
+                    (href && href.replaceAll("/", "") === pathname)
+                      ? "active"
+                      : undefined
+                  }
                   data-tooltip={tooltip}
                   data-placement="bottom"
                   onClick={() => {
@@ -169,8 +188,8 @@ const Header = () => {
                         style={{ display: "none" }}
                       />
                     ))}
-                </li>
-              );
+                </li>,
+              ];
             },
           )}
         </ul>

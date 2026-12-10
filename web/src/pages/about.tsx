@@ -14,7 +14,7 @@ export const About = () => {
   const version = useVersion();
   return (
     <div style={{ overflowY: "scroll" }}>
-      <div className="container">
+      <div className="container about-page">
         <Markdown>{aboutContent}</Markdown>
         <p>
           <b>

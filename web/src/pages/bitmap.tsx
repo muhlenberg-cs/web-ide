@@ -10,6 +10,7 @@ import {
   getWordValue,
 } from "../utils/bitmapUtils";
 import "./bitmap.scss";
+import { Icon } from "../pico/icon";
 
 // Constants
 const STATE_KEY = "bitmap_editor_state";
@@ -843,16 +844,16 @@ export const BitmapEditor = () => {
 
           <div className="button-group">
             <button onClick={shiftLeft}>
-              <Trans>Shift left &lt;</Trans>
+              <Icon name="arrow_back" /> <Trans>Shift left</Trans>
             </button>
             <button onClick={shiftRight}>
-              <Trans>Shift right &gt;</Trans>
+              <Icon name="arrow_forward" /> <Trans>Shift right</Trans>
             </button>
             <button onClick={shiftUp}>
-              <Trans>Shift up ^</Trans>
+              <Icon name="arrow_upward" /> <Trans>Shift up</Trans>
             </button>
             <button onClick={shiftDown}>
-              <Trans>Shift down v</Trans>
+              <Icon name="arrow_downward" /> <Trans>Shift down</Trans>
             </button>
             <button onClick={clearShifting}>
               <Trans>Clear Shifting</Trans>

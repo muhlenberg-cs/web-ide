@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T06:06:15.394606+00:00",
+  "title": "Design System: CSI 240 nand2tetris IDE",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#f4f0e6",
+        "tonalRamp": [
+          "#494845",
+          "#7a7873",
+          "#aba8a1",
+          "#d7d3ca",
+          "#f4f0e6",
+          "#f8f5ef",
+          "#fbf9f5",
+          "#fdfdfb"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Paper",
+        "canonical": "#fbf8f1",
+        "tonalRamp": [
+          "#4b4a48",
+          "#7e7c78",
+          "#b0aea9",
+          "#dddad4",
+          "#fbf8f1",
+          "#fcfaf6",
+          "#fdfcf9",
+          "#fefefd"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#23211d",
+        "tonalRamp": [
+          "#0a0a09",
+          "#12100e",
+          "#181714",
+          "#1f1d1a",
+          "#23211d",
+          "#706f6c",
+          "#a7a6a5",
+          "#dededd"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "canonical": "#6a6458",
+        "tonalRamp": [
+          "#201e1a",
+          "#35322c",
+          "#4a463e",
+          "#5d584d",
+          "#6a6458",
+          "#9e9a92",
+          "#c3c1bc",
+          "#e9e8e6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#a59e90",
+        "tonalRamp": [
+          "#322f2b",
+          "#524f48",
+          "#746f65",
+          "#918b7f",
+          "#a59e90",
+          "#c4c0b7",
+          "#dbd8d3",
+          "#f2f0ee"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d6cfbf",
+        "tonalRamp": [
+          "#403e39",
+          "#6b6860",
+          "#969186",
+          "#bcb6a8",
+          "#d6cfbf",
+          "#e4e0d5",
+          "#efece5",
+          "#f9f8f5"
+        ]
+      },
+      "hair-2": {
+        "role": "neutral",
+        "displayName": "Fine Hairline",
+        "canonical": "#e6e0d2",
+        "tonalRamp": [
+          "#45433f",
+          "#737069",
+          "#a19d93",
+          "#cac5b9",
+          "#e6e0d2",
+          "#efebe2",
+          "#f5f3ed",
+          "#fbfaf8"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#e8551b",
+        "tonalRamp": [
+          "#461a08",
+          "#742a0e",
+          "#a23c13",
+          "#cc4b18",
+          "#e8551b",
+          "#f0906b",
+          "#f6bba4",
+          "#fce6dd"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Orange Ink",
+        "canonical": "#b43d0c",
+        "tonalRamp": [
+          "#361204",
+          "#5a1e06",
+          "#7e2b08",
+          "#9e360b",
+          "#b43d0c",
+          "#ce8161",
+          "#e1b19e",
+          "#f4e2db"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Lit Ground",
+        "canonical": "#fbe2d4",
+        "tonalRamp": [
+          "#4b4440",
+          "#7e716a",
+          "#b09e94",
+          "#ddc7bb",
+          "#fbe2d4",
+          "#fcece3",
+          "#fdf3ee",
+          "#fefbf9"
+        ]
+      },
+      "accent-btn": {
+        "role": "primary",
+        "displayName": "Orange Fill",
+        "canonical": "#c2440f",
+        "tonalRamp": [
+          "#3a1404",
+          "#612208",
+          "#88300a",
+          "#ab3c0d",
+          "#c2440f",
+          "#d78563",
+          "#e7b49f",
+          "#f6e3db"
+        ]
+      },
+      "accent-btn-hover": {
+        "role": "primary",
+        "displayName": "Orange Fill Deep",
+        "canonical": "#9e3609",
+        "tonalRamp": [
+          "#2f1003",
+          "#4f1b04",
+          "#6f2606",
+          "#8b3008",
+          "#9e3609",
+          "#c07c5f",
+          "#d8af9d",
+          "#f0e1da"
+        ]
+      },
+      "bad": {
+        "role": "secondary",
+        "displayName": "Fail Red",
+        "canonical": "#c3352b",
+        "tonalRamp": [
+          "#3a100d",
+          "#621a16",
+          "#88251e",
+          "#ac2f26",
+          "#c3352b",
+          "#d87c75",
+          "#e7aeaa",
+          "#f6e1df"
+        ]
+      },
+      "bad-soft": {
+        "role": "secondary",
+        "displayName": "Fail Wash",
+        "canonical": "#f8dcd8",
+        "tonalRamp": [
+          "#4a4241",
+          "#7c6e6c",
+          "#ae9a97",
+          "#dac2be",
+          "#f8dcd8",
+          "#fae8e6",
+          "#fcf1ef",
+          "#fefaf9"
+        ]
+      },
+      "bad-strong": {
+        "role": "secondary",
+        "displayName": "Fail Cell",
+        "canonical": "#f1b9b2",
+        "tonalRamp": [
+          "#483835",
+          "#785c59",
+          "#a9827d",
+          "#d4a39d",
+          "#f1b9b2",
+          "#f6d2cd",
+          "#f9e3e0",
+          "#fdf4f3"
+        ]
+      },
+      "good": {
+        "role": "tertiary",
+        "displayName": "Pass Green",
+        "canonical": "#2e7a4d",
+        "tonalRamp": [
+          "#0e2517",
+          "#173d26",
+          "#205536",
+          "#286b44",
+          "#2e7a4d",
+          "#77a98b",
+          "#abcab8",
+          "#e0ebe4"
+        ]
+      },
+      "good-soft": {
+        "role": "tertiary",
+        "displayName": "Pass Wash",
+        "canonical": "#dcefe3",
+        "tonalRamp": [
+          "#424844",
+          "#6e7872",
+          "#9aa79f",
+          "#c2d2c8",
+          "#dcefe3",
+          "#e8f5ed",
+          "#f1f9f4",
+          "#fafdfb"
+        ]
+      },
+      "good-strong": {
+        "role": "tertiary",
+        "displayName": "Pass Cell",
+        "canonical": "#b5dcc3",
+        "tonalRamp": [
+          "#36423a",
+          "#5a6e62",
+          "#7f9a88",
+          "#9fc2ac",
+          "#b5dcc3",
+          "#cfe8d8",
+          "#e1f1e7",
+          "#f4faf6"
+        ]
+      },
+      "warn-soft": {
+        "role": "secondary",
+        "displayName": "Warning Wash",
+        "canonical": "#f5e7c2",
+        "tonalRamp": [
+          "#4a453a",
+          "#7a7461",
+          "#aca288",
+          "#d8cbab",
+          "#f5e7c2",
+          "#f8efd7",
+          "#fbf5e7",
+          "#fefbf6"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Drafting Paper (night)",
+        "canonical": "#161511",
+        "tonalRamp": [
+          "#070605",
+          "#0b0a08",
+          "#0f0f0c",
+          "#13120f",
+          "#161511",
+          "#686764",
+          "#a2a1a0",
+          "#dcdcdb"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel Paper (night)",
+        "canonical": "#1d1c17",
+        "tonalRamp": [
+          "#090807",
+          "#0e0e0c",
+          "#141410",
+          "#1a1914",
+          "#1d1c17",
+          "#6c6b68",
+          "#a5a4a2",
+          "#dddddc"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (night)",
+        "canonical": "#ece6d7",
+        "tonalRamp": [
+          "#474540",
+          "#76736c",
+          "#a5a196",
+          "#d0cabd",
+          "#ece6d7",
+          "#f3efe5",
+          "#f7f5ef",
+          "#fcfbf9"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Quiet Ink (night)",
+        "canonical": "#aaa293",
+        "tonalRamp": [
+          "#33312c",
+          "#55514a",
+          "#777167",
+          "#968f81",
+          "#aaa293",
+          "#c8c3b9",
+          "#dddad4",
+          "#f2f1ef"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Faint Ink (night)",
+        "canonical": "#6f695d",
+        "tonalRamp": [
+          "#21201c",
+          "#38342e",
+          "#4e4a41",
+          "#625c52",
+          "#6f695d",
+          "#a19e96",
+          "#c5c3be",
+          "#e9e8e7"
+        ]
+      },
+      "hair-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (night)",
+        "canonical": "#3a372f",
+        "tonalRamp": [
+          "#11100e",
+          "#1d1c18",
+          "#292621",
+          "#333029",
+          "#3a372f",
+          "#7f7d78",
+          "#b0afac",
+          "#e1e1e0"
+        ]
+      },
+      "hair-2-dark": {
+        "role": "neutral",
+        "displayName": "Fine Hairline (night)",
+        "canonical": "#2a2822",
+        "tonalRamp": [
+          "#0d0c0a",
+          "#151411",
+          "#1d1c18",
+          "#25231e",
+          "#2a2822",
+          "#75736f",
+          "#aaa9a7",
+          "#dfdfde"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Signal Orange (night)",
+        "canonical": "#ff7a3c",
+        "tonalRamp": [
+          "#4c2512",
+          "#803d1e",
+          "#b2552a",
+          "#e06b35",
+          "#ff7a3c",
+          "#ffa980",
+          "#ffcab1",
+          "#ffebe2"
+        ]
+      },
+      "accent-ink-dark": {
+        "role": "primary",
+        "displayName": "Orange Ink (night)",
+        "canonical": "#ff9a66",
+        "tonalRamp": [
+          "#4c2e1f",
+          "#804d33",
+          "#b26c47",
+          "#e0885a",
+          "#ff9a66",
+          "#ffbd9c",
+          "#ffd7c2",
+          "#fff0e8"
+        ]
+      },
+      "accent-soft-dark": {
+        "role": "primary",
+        "displayName": "Lit Ground (night)",
+        "canonical": "#3b2216",
+        "tonalRamp": [
+          "#120a07",
+          "#1e110b",
+          "#29180f",
+          "#341e13",
+          "#3b2216",
+          "#806f68",
+          "#b1a7a2",
+          "#e2dedc"
+        ]
+      },
+      "accent-btn-dark": {
+        "role": "primary",
+        "displayName": "Orange Fill (night)",
+        "canonical": "#e8551b",
+        "tonalRamp": [
+          "#461a08",
+          "#742a0e",
+          "#a23c13",
+          "#cc4b18",
+          "#e8551b",
+          "#f0906b",
+          "#f6bba4",
+          "#fce6dd"
+        ]
+      },
+      "accent-btn-hover-dark": {
+        "role": "primary",
+        "displayName": "Orange Fill Deep (night)",
+        "canonical": "#ff7a3c",
+        "tonalRamp": [
+          "#4c2512",
+          "#803d1e",
+          "#b2552a",
+          "#e06b35",
+          "#ff7a3c",
+          "#ffa980",
+          "#ffcab1",
+          "#ffebe2"
+        ]
+      },
+      "bad-dark": {
+        "role": "secondary",
+        "displayName": "Fail Red (night)",
+        "canonical": "#ff6a5a",
+        "tonalRamp": [
+          "#4c201b",
+          "#80352d",
+          "#b24a3f",
+          "#e05d4f",
+          "#ff6a5a",
+          "#ff9e94",
+          "#ffc3bd",
+          "#ffe9e6"
+        ]
+      },
+      "bad-soft-dark": {
+        "role": "secondary",
+        "displayName": "Fail Wash (night)",
+        "canonical": "#3d1a17",
+        "tonalRamp": [
+          "#120807",
+          "#1e0d0c",
+          "#2b1210",
+          "#361714",
+          "#3d1a17",
+          "#816a68",
+          "#b1a3a2",
+          "#e2dddc"
+        ]
+      },
+      "bad-strong-dark": {
+        "role": "secondary",
+        "displayName": "Fail Cell (night)",
+        "canonical": "#6b2620",
+        "tonalRamp": [
+          "#200b0a",
+          "#361310",
+          "#4b1b16",
+          "#5e211c",
+          "#6b2620",
+          "#9f726e",
+          "#c4a8a6",
+          "#e9dede"
+        ]
+      },
+      "good-dark": {
+        "role": "tertiary",
+        "displayName": "Pass Green (night)",
+        "canonical": "#6cc38f",
+        "tonalRamp": [
+          "#203a2b",
+          "#366248",
+          "#4c8864",
+          "#5fac7e",
+          "#6cc38f",
+          "#9fd8b6",
+          "#c4e7d2",
+          "#e9f6ee"
+        ]
+      },
+      "good-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Pass Wash (night)",
+        "canonical": "#17301f",
+        "tonalRamp": [
+          "#070e09",
+          "#0c1810",
+          "#102216",
+          "#142a1b",
+          "#17301f",
+          "#68786d",
+          "#a2aca5",
+          "#dce0dd"
+        ]
+      },
+      "good-strong-dark": {
+        "role": "tertiary",
+        "displayName": "Pass Cell (night)",
+        "canonical": "#24502f",
+        "tonalRamp": [
+          "#0b180e",
+          "#122818",
+          "#193821",
+          "#204629",
+          "#24502f",
+          "#718d78",
+          "#a7b9ac",
+          "#dee5e0"
+        ]
+      },
+      "warn-soft-dark": {
+        "role": "secondary",
+        "displayName": "Warning Wash (night)",
+        "canonical": "#3a3016",
+        "tonalRamp": [
+          "#110e07",
+          "#1d180b",
+          "#29220f",
+          "#332a13",
+          "#3a3016",
+          "#7f7868",
+          "#b0aca2",
+          "#e1e0dc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headers and accordion summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All chrome text and controls; tabular figures on."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabs, status line, small button labels, in quiet ink."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code editors, pin values, file names, the brand mark."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating",
+        "value": "0 8px 24px rgb(35 33 29 / 0.14), 0 1px 3px rgb(35 33 29 / 0.1)",
+        "purpose": "Dropdowns, dialogs and Pico cards floating above the sheet (light)."
+      },
+      {
+        "name": "floating-dark",
+        "value": "0 10px 28px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4)",
+        "purpose": "Same, dark theme."
+      },
+      {
+        "name": "live-rule",
+        "value": "inset 0 2px 0 var(--accent)",
+        "purpose": "Top rule of the selected tab; a line, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "0.12s ease-out",
+        "purpose": "Button background, border and colour changes."
+      },
+      {
+        "name": "tool",
+        "value": "0.15s ease-out",
+        "purpose": "Header tool icon colour and underline."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0s",
+        "purpose": "All transitions off under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Quiet paper key for every action; no shipped button is filled orange.",
+      "html": "<button class=\"ds-btn\">Reset</button>",
+      "css": ".ds-btn{font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--hair);border-radius:3px;padding:.45rem .9rem;cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out,color .12s ease-out}.ds-btn:hover{background:var(--hair-2);border-color:var(--ink-3)}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}"
+    },
+    {
+      "name": "Pin Value",
+      "kind": "custom",
+      "refersTo": "pin-bit-1",
+      "description": "Pinout bit cells: 0 is quiet paper, 1 is lit orange.",
+      "html": "<div class=\"ds-pins\"><span>a</span><button class=\"ds-pin\">0</button><span>b</span><button class=\"ds-pin\" data-bit=\"1\">1</button></div>",
+      "css": ".ds-pins{display:flex;align-items:center;gap:.5rem;font:15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;color:var(--ink)}.ds-pin{font:14px 'SF Mono',ui-monospace,'JetBrains Mono',Menlo,monospace;min-width:1.6em;padding:.15rem .4rem;background:var(--panel);border:1px solid var(--hair);border-radius:3px;color:var(--ink-2);cursor:pointer}.ds-pin:hover{background:var(--hair-2)}.ds-pin:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ds-pin[data-bit='1']{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:650}"
+    },
+    {
+      "name": "Header and Tool Switcher",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "44px drafting-paper bar: CSI 240 mark, breadcrumb, tool icons with the current tool underlined in orange.",
+      "html": "<header class=\"ds-head\"><div class=\"ds-brand\"><a class=\"ds-mark\">CSI 240</a><span class=\"ds-name\">nand2tetris IDE</span><span class=\"ds-crumb\">Hardware Simulator</span><span class=\"ds-crumb ds-file\">And.hdl</span></div><ul class=\"ds-tools\"><li class=\"ds-active\" tabindex=\"0\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><rect x=\"5\" y=\"5\" width=\"14\" height=\"14\"/><path d=\"M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3\"/></svg></li><li tabindex=\"0\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5\"/></svg></li></ul></header>",
+      "css": ".ds-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 .75rem 0 1rem;background:var(--paper);border-bottom:1px solid var(--hair);font:15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif}.ds-brand{display:flex;align-items:baseline;gap:.6rem;white-space:nowrap}.ds-mark{font:600 .75rem 'SF Mono',ui-monospace,'JetBrains Mono',Menlo,monospace;letter-spacing:.04em;color:var(--accent-ink)}.ds-name{font-weight:650;color:var(--ink)}.ds-crumb{color:var(--ink-2)}.ds-crumb::before{content:'/';color:var(--ink-3);margin-right:.6rem}.ds-file{font:.85rem 'SF Mono',ui-monospace,'JetBrains Mono',Menlo,monospace;color:var(--ink)}.ds-tools{display:flex;list-style:none;margin:0;padding:0;gap:.1rem}.ds-tools li{width:36px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);border-top:2px solid transparent;border-bottom:2px solid transparent;cursor:pointer;transition:color .15s ease-out,border-color .15s ease-out}.ds-tools li:hover{color:var(--ink)}.ds-tools li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ds-tools li.ds-active{color:var(--ink);border-bottom-color:var(--accent)}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A region of the sheet: square, unshadowed, ruled on its right and bottom edges.",
+      "html": "<article class=\"ds-panel\"><header>Chip And</header><div class=\"ds-body\">Input pins</div><footer>Clock: 0</footer></article>",
+      "css": ".ds-panel{font:15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);border-radius:0;max-width:320px}.ds-panel>header{min-height:38px;display:flex;align-items:center;padding:0 .75rem;background:var(--paper);border-bottom:1px solid var(--hair);font-weight:600;font-size:.9rem}.ds-body{padding:.75rem}.ds-panel>footer{background:var(--paper);border-top:1px solid var(--hair);padding:.35rem .6rem;font-size:.85rem;color:var(--ink-2)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "description": "Quiet-ink tab labels; the selected tab gets ink and a 2px orange top rule.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Test Script</button><button role=\"tab\">Compare File</button><button role=\"tab\">Diff Table</button></div>",
+      "css": ".ds-tabs{display:flex;border-bottom:1px solid var(--hair);background:var(--panel)}.ds-tabs button{font:.88rem -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;color:var(--ink-2);background:transparent;border:0;padding:.4rem .7rem;cursor:pointer}.ds-tabs button:hover{color:var(--ink);background:var(--hair-2)}.ds-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ds-tabs button[aria-selected='true']{color:var(--ink);box-shadow:inset 0 2px 0 var(--accent)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Panel-paper field with a hairline border that turns orange when active.",
+      "html": "<input class=\"ds-input\" value=\"Project 1\">",
+      "css": ".ds-input{font:15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--hair);border-radius:3px;padding:.45rem .7rem}.ds-input::placeholder{color:var(--ink-2)}.ds-input:focus,.ds-input:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}"
+    },
+    {
+      "name": "Status Line",
+      "kind": "custom",
+      "refersTo": "status-line",
+      "description": "Thin footer rule; success in pass green, errors in fail red.",
+      "html": "<footer class=\"ds-status\"><span>HDL code: No syntax errors</span></footer><footer class=\"ds-status ds-err\"><span>Comparison failure at line 3</span></footer>",
+      "css": ".ds-status{font:.85rem -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;min-height:28px;display:flex;align-items:center;padding:.3rem 1rem;background:var(--paper);border-top:1px solid var(--hair);color:var(--ink-2)}.ds-err{color:var(--bad)}"
+    },
+    {
+      "name": "Schematic Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Chip-page hand-off to the CSI 240 schematic viewer; a quiet key, never orange.",
+      "html": "<button class=\"ds-btn ds-sch\"><span>Schematic</span><span class=\"ds-ext\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v6H4V6h6\"/></svg></span></button>",
+      "css": ".ds-btn{font:500 15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--hair);border-radius:3px;padding:.45rem .9rem;cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out,color .12s ease-out}.ds-btn:hover{background:var(--hair-2);border-color:var(--ink-3)}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ds-sch{display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem}.ds-ext{display:inline-flex;color:var(--ink-2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drafting Sheet",
+    "overview": "The IDE is one sheet of the same drafting paper the CSI 240 schematic viewer is drawn on. Editor, pins and tests are regions of that sheet separated by 1px ink rules, not floating cards on a dark chrome. The chrome is quiet ink on warm paper, so the student's code, pin values and failing rows carry the screen. Dark mode is the same sheet at night: near-black paper, pale ink, a brighter orange.\n\nDensity is an operating tool's: thin bars (44px header, 38px panel headers, 28px status line), system sans for chrome, a real monospace for code and values, tabular figures everywhere. Colour does almost no decorating. One signal orange marks what is live; red and green speak only for test results and diffs. The whole world lives in one theme file, `src/pico/muhlenberg.scss`, which maps Pico v1 and app variables onto the palette and restyles chrome. Upstream components stay untouched so upstream fixes keep merging. The only markup changes are the header brand and breadcrumb (`src/shell/header.tsx`) and the schematic hand-off button on the chip page (`src/pages/chip.tsx`).\n\nThis world is shared with the CSI 240 schematic viewer (`muhlenberg-cs.github.io/csi240/schematic`, `public/csi240/schematic/style.css` in the course site repo). The two files use the same variable names and nearly the same values. When they disagree, this file records the IDE's shipped values.",
+    "keyCharacteristics": [
+      "Warm paper ground, lighter panel paper, near-black warm ink with two quieter inks.",
+      "Hairline 1px rules divide regions. Panels are square and unshadowed.",
+      "One signal orange, for live state only.",
+      "Light and dark themes are one system with paired tokens, switched by `data-theme`.",
+      "System sans for chrome and monospace for code, values, file names and the brand mark."
+    ],
+    "rules": [
+      {
+        "name": "The Live Wire Rule",
+        "body": "Orange means live: a high pin, the current step, the current tool, tab or setting, and focus. Each piece of live state gets one orange treatment: a line in `accent`, text in `accent-ink`, a fill in `accent-btn`, or a ground in `accent-soft`. The \"CSI 240\" brand mark is the single standing use, shared with the schematic viewer as the family signature. Anything else that is not live stays in ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Sheet Rule",
+        "body": "Every colour exists twice, as a light value on `html:root[data-theme=\"light\"]` (and `:not([data-theme])`) and a dark value on `html:root[data-theme=\"dark\"]`. A new colour is not done until it has both, and Pico variables are mapped in a block that names both selectors so they beat Pico's own theme blocks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Results Only Rule",
+        "body": "Red and green belong to test outcomes, diffs, validation and status. They never decorate chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed Is Mono Rule",
+        "body": "If the student wrote it or the simulator computed it (code, bits, file names, values), set it in the monospace. Chrome labels stay in the system sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floating Only Rule",
+        "body": "A shadow means the surface is lifted off the sheet (a menu, a dialog). If it is part of the sheet, it is ruled, not shadowed.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every visual change in `src/pico/muhlenberg.scss` (and editor colours in `monacoSetup.ts`), mapping Pico and app variables rather than editing upstream components, so upstream merges stay clean.",
+      "**Do** define each new colour for both `data-theme=\"light\"` and `data-theme=\"dark\"`, and check both.",
+      "**Do** spend orange only on live state: lit pin, current step, current tool, tab or setting, focus.",
+      "**Do** divide regions with 1px `hair` rules and keep panels square and unshadowed.",
+      "**Do** set code, values and file names in the monospace with tabular figures.",
+      "**Do** keep the variable names shared with the schematic viewer (`--paper`, `--ink`, `--hair`, `--accent`\u2026) so the family stays in step."
+    ],
+    "donts": [
+      "**Don't** bring back the upstream navy chrome, cyan buttons or boxed, shadowed cards.",
+      "**Don't** use orange for decoration, headings, idle icons or categories.",
+      "**Don't** use red or green outside test results, diffs, validation and status.",
+      "**Don't** put shadows on regions of the sheet. Shadows are only for floating menus and dialogs.",
+      "**Don't** use `ink-3` for text anyone needs to read; it is for separators, hover borders and disabled states."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/pages/bitmap.scss"
+        ],
+        "createdAt": "2026-12-10T06:00:19.490Z",
+        "reason": "agent decided: upstream rule unchanged by this fork; the 2px left border marks 16-pixel word boundaries in the bitmap grid when Obvious Word Edges is on, a functional marker, not a decorative side tab"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "poppins",
+        "createdAt": "2026-12-10T06:07:35.838Z",
+        "reason": "agent decided: upstream @font-face declarations in public/root.css, left unchanged for clean merges; the theme no longer uses Poppins, so it is never downloaded"
+      }
+    ]
+  }
+}

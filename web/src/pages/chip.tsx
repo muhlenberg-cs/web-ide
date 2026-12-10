@@ -29,10 +29,13 @@ import { AppContext } from "../App.context";
 import { registerCustomChip, resetCustomChips } from "../languages/hdl";
 import { reloadHdlLanguage } from "../languages/loader";
 import { PageContext } from "../Page.context";
+import { Icon } from "../pico/icon";
 import { Editor } from "../shell/editor";
 import { Accordian, Panel } from "../shell/panel";
 import { TestPanel } from "../shell/test_panel";
 import { zip } from "../shell/zip";
+
+const SCHEMATIC_URL = "https://muhlenberg-cs.github.io/csi240/schematic/";
 
 interface CompileInput {
   hdl: string;
@@ -221,6 +224,55 @@ export const Chip = () => {
     URL.revokeObjectURL(url);
   };
 
+  // Muhlenberg fork: send this chip, plus any of the student's own chips it
+  // uses from the same folder, to the CSI 240 schematic viewer.
+  const openSchematic = async () => {
+    // Open the tab inside the click so popup blockers allow it, then fill it.
+    const win = window.open("", "_blank");
+    const files = await actions.getProjectFiles();
+    const sources = new Map<string, string>();
+    for (const file of files) {
+      sources.set(file.name.replace(/\.hdl$/, ""), await file.content);
+    }
+    const main = state.controls.chipName;
+    sources.set(main, hdl);
+    // The part calls in a chip's PARTS section, ignoring comments. Stubs and
+    // BUILTIN chips have none, so the viewer uses its own built-in version.
+    const partsOf = (name: string) =>
+      [
+        ...(
+          (sources.get(name) ?? "")
+            .replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, "")
+            .split(/PARTS\s*:/)[1] ?? ""
+        ).matchAll(/([A-Za-z_]\w*)\s*\(/g),
+      ].map((match) => match[1]);
+    const used = new Set<string>([main]);
+    const queue = [main];
+    while (queue.length) {
+      for (const name of partsOf(queue.shift() ?? "")) {
+        if (!used.has(name) && sources.has(name) && partsOf(name).length) {
+          used.add(name);
+          queue.push(name);
+        }
+      }
+    }
+    const all = [...used].map((name) => (sources.get(name) ?? "").trim());
+    const bytes = new TextEncoder().encode(`${all.join("\n\n")}\n`);
+    let binary = "";
+    for (const b of bytes) binary += String.fromCharCode(b);
+    const encoded = btoa(binary)
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+    const url = `${SCHEMATIC_URL}#hdl=${encoded}`;
+    if (win) {
+      win.opener = null;
+      win.location.href = url;
+    } else {
+      window.location.href = url;
+    }
+  };
+
   const selectors = (
     <>
       <fieldset
@@ -294,7 +346,7 @@ export const Chip = () => {
               data-placement="bottom"
               onClick={loadFile}
             >
-              📂
+              <Icon name="folder_open" />
             </button>
             <a ref={downloadRef} style={{ display: "none" }} />
             <button
@@ -302,7 +354,21 @@ export const Chip = () => {
               data-tooltip={t`Download .hdl files`}
               data-placement="left"
             >
-              ⬇️
+              <Icon name="download" />
+            </button>
+            <button
+              className="schematic-button"
+              aria-label={t`Open in schematic viewer`}
+              onClick={openSchematic}
+              disabled={state.controls.chipName == ""}
+              data-tooltip={t`Draw this chip in the schematic viewer`}
+              data-placement="left"
+            >
+              <Icon name="schema" />
+              <span className="button-label">
+                <Trans>Schematic</Trans>
+              </span>
+              <Icon name="open_in_new" />
             </button>
           </fieldset>
         </>

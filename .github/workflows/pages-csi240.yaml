@@ -1,0 +1,52 @@
+# Muhlenberg CSI 240 fork: build and publish to GitHub Pages
+# (muhlenberg-cs.github.io/web-ide/). The upstream deploy.yaml is left
+# untouched for clean merges but is disabled in this repo's Actions settings,
+# because it commits version bumps and tags back to main.
+name: Deploy CSI 240 edition to Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "components/**"
+      - "simulator/**"
+      - "projects/**"
+      - "runner/**"
+      - "package-lock.json"
+      - ".github/workflows/pages-csi240.yaml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./web/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
