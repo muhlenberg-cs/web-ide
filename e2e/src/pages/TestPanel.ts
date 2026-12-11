@@ -79,12 +79,12 @@ export class TestPanel {
 
   async getStepCount(): Promise<number> {
     const text = await this.stepCountBadge.textContent();
-    return parseInt(text?.replace("Steps: ", "") ?? "0", 10);
+    return parseInt(text?.replace(/\D/g, "") || "0", 10);
   }
 
   async getOutputCount(): Promise<number> {
     const text = await this.outputCountBadge.textContent();
-    return parseInt(text?.replace("Outputs: ", "") ?? "0", 10);
+    return parseInt(text?.replace(/\D/g, "") || "0", 10);
   }
 
   async getFailureCount(): Promise<number> {

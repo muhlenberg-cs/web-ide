@@ -12,6 +12,16 @@ interface RunbarTooltipOverrides {
 
 export type RunSpeed = 0 | 1 | 2 | 3 | 4;
 
+const SPEED_NAMES: Record<RunSpeed, string> = {
+  0: "Slowest",
+  1: "Slow",
+  2: "Normal",
+  3: "Fast",
+  4: "Fastest",
+};
+
+const formatCount = (n: number) => n.toLocaleString("en-US");
+
 export const Runbar = (props: {
   runner: Timer;
   speed?: RunSpeed;
@@ -65,92 +75,96 @@ export const Runbar = (props: {
     };
   });
 
+  const running = runner.state.running;
+  const stepTooltip = props.overrideTooltips?.step ?? `Step`;
+  const runTooltip = running
+    ? (props.overrideTooltips?.pause ?? `Pause`)
+    : (props.overrideTooltips?.run ?? `Run`);
+  const resetTooltip = props.overrideTooltips?.reset ?? `Reset`;
+
   return (
-    <div className="flex row wrap">
-      <fieldset role="group">
+    <div className="runbar" data-running={running || undefined}>
+      <fieldset role="group" className="runbar-controls">
         {props.prefix}
         <button
           className="flex-0"
           disabled={props.disabled}
           onClick={() => runner.actions.frame()}
-          data-tooltip={props.overrideTooltips?.step ?? `Step`}
+          aria-label={stepTooltip}
+          data-tooltip={stepTooltip}
           data-placement="bottom"
         >
-          <span className="material-symbols-outlined">arrow_forward</span>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            arrow_forward
+          </span>
         </button>
         <button
-          className="flex-0"
+          className={
+            running ? "flex-0 runbar-run is-running" : "flex-0 runbar-run"
+          }
           ref={toggleRef}
           disabled={props.disabled}
           onClick={() =>
-            runner.state.running
-              ? runner.actions.stop()
-              : runner.actions.start()
+            running ? runner.actions.stop() : runner.actions.start()
           }
-          data-tooltip={
-            runner.state.running
-              ? (props.overrideTooltips?.pause ?? `Pause`)
-              : (props.overrideTooltips?.run ?? `Run`)
-          }
+          aria-label={runTooltip}
+          data-tooltip={runTooltip}
           data-placement="bottom"
         >
-          <span className="material-symbols-outlined">
-            {runner.state.running ? "pause" : "fast_forward"}
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {running ? "pause" : "fast_forward"}
           </span>
         </button>
         <button
           className="flex-0"
           onClick={() => {
-            if (runner.state.running) {
+            if (running) {
               runner.actions.stop();
             }
             runner.actions.reset();
           }}
-          data-tooltip={props.overrideTooltips?.reset ?? `Reset`}
+          aria-label={resetTooltip}
+          data-tooltip={resetTooltip}
           data-placement="bottom"
         >
-          <span className="material-symbols-outlined">first_page</span>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            first_page
+          </span>
         </button>
       </fieldset>
-      <div
-        style={{
-          display: "flex",
-          gap: "0.5rem",
-          alignItems: "center",
-          pointerEvents: "none",
-        }}
-      >
-        <span data-testid="test-step-count">
-          Steps: {runner.state.stepsTaken}
+      <div className="runbar-stats">
+        <span className="runbar-stat" data-testid="test-step-count">
+          <span className="runbar-stat-label">Steps</span>{" "}
+          <span className="runbar-stat-value">
+            {formatCount(runner.state.stepsTaken)}
+          </span>
         </span>
-        <span data-testid="test-output-count">
-          Outputs: {props.outputLineCount ?? 0}
-        </span>
+        {props.outputLineCount !== undefined && (
+          <span className="runbar-stat" data-testid="test-output-count">
+            <span className="runbar-stat-label">Outputs</span>{" "}
+            <span className="runbar-stat-value">
+              {formatCount(props.outputLineCount)}
+            </span>
+          </span>
+        )}
       </div>
-      <div
-        className="run-speed"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontWeight: "normal",
-        }}
-      >
-        <span style={{ padding: "0.2rem" }}>Slow</span>
+      <label className="runbar-speed">
+        <span className="runbar-speed-label">Speed</span>
         <input
           type="range"
           min={0}
           max={4}
           step={1}
           value={speedValue}
-          disabled={runner.state.running}
+          disabled={running}
           onChange={onChange}
-          style={{ width: "150px", padding: "0.2rem" }}
-          data-tooltip={"Execution speed"}
-          data-placement={"bottom"}
+          aria-label="Run speed"
+          aria-valuetext={SPEED_NAMES[speedValue]}
         />
-        <span style={{ padding: "0.2rem" }}>Fast</span>
-      </div>
+        <span className="runbar-speed-value" aria-hidden="true">
+          {SPEED_NAMES[speedValue]}
+        </span>
+      </label>
       {props.children}
     </div>
   );

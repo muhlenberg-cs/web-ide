@@ -9,11 +9,11 @@ test.describe("runTest progress badges and reliable completion", () => {
     await chipPage.fillHdlEditor(AND_HDL);
   });
 
-  test("progress badges show Steps: 0 and Outputs: 0 before any test runs", async ({
+  test("progress badges show Steps 0 and Outputs 0 before any test runs", async ({
     chipPage,
   }) => {
-    await chipPage.testPanel.expectStepCountText("Steps: 0");
-    await chipPage.testPanel.expectOutputCountText("Outputs: 0");
+    await chipPage.testPanel.expectStepCountText("Steps 0");
+    await chipPage.testPanel.expectOutputCountText("Outputs 0");
   });
 
   test("runTest completes reliably for a fast chip and badges reflect progress", async ({
